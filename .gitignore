@@ -1,0 +1,15 @@
+# Python virtual environment & caches
+voice_app/.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Offline speech models (downloaded by install.ps1 / setup)
+voice_app/models/
+
+# Temporary / scratch files
+scratch_*
+*.bak
+*.tmp

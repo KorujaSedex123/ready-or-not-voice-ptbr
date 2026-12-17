@@ -1,0 +1,2179 @@
+{
+  "asr_hints": {
+    "whisper_initial_prompt": "Comandos táticos SWAT Ready or Not em português do Brasil: equipe ouro, equipe azul, equipe vermelha, todos, reagrupar, fall in, formação diamante, formação em cunha, segurar posição, avançar, cobrir área, stack up, alinhar na porta, esquerda, direita, dividido, abrir porta, fechar porta, optiwand, passar espelho, checar contatos, checar armadilhas, desarmar armadilha, desarmar bomba, destrancar gazua, calçar porta, tirar calço, invadir e limpar, breach, flashbang, stinger, gás lacrimogêneo, aríete, ram, C2, escopeta, doze, shotgun, algemar, mãos na cabeça, polícia, vasculhar área, coletar evidências, reportar alvo, chemlight, bastão luminoso, escudo balístico, virar de costas, executar fila, cancelar fila.",
+    "phonetic_aliases": {
+      "c dois": "c2",
+      "ce dois": "c2",
+      "ce 2": "c2",
+      "se dois": "c2",
+      "se 2": "c2",
+      "s dois": "c2",
+      "c 2": "c2",
+      "s2": "c2",
+      "c4": "c2",
+      "c quatro": "c2",
+      "ce quatro": "c2",
+      "se quatro": "c2",
+      "c 4": "c2",
+      "ce 4": "c2",
+      "se 4": "c2",
+      "beng": "bang",
+      "bangue": "bang",
+      "estinger": "stinger",
+      "istinger": "stinger",
+      "xotgan": "shotgun",
+      "chotgan": "shotgun",
+      "shot gan": "shotgun",
+      "flashe": "flash",
+      "fleche": "flash",
+      "flash bang": "flashbang",
+      "briche": "breach",
+      "xilde": "shield",
+      "miror": "mirror",
+      "optiwandi": "optiwand",
+      "optiuand": "optiwand",
+      "opti wand": "optiwand",
+      "steque": "stack",
+      "steque ap": "stack up",
+      "fal in": "fall in",
+      "fol in": "fall in",
+      "chemlait": "chemlight",
+      "quemilaite": "chemlight",
+      "quem light": "chemlight",
+      "quemi laite": "chemlight",
+      "chem light": "chemlight",
+      "uedge": "wedge",
+      "gould": "gold",
+      "redi": "red",
+      "blu": "blue"
+    }
+  },
+  "teams": {
+    "gold": {
+      "keys": [
+        "F13"
+      ],
+      "vanilla_keys": [
+        "F5"
+      ],
+      "description": "Seleciona toda a equipe SWAT (Gold / Alfa + Bravo).",
+      "phrases": [
+        "todos",
+        "todo mundo",
+        "equipe toda",
+        "time todo",
+        "esquadrão",
+        "geral",
+        "pessoal",
+        "tropa",
+        "equipe ouro",
+        "time ouro",
+        "ouro",
+        "dourado",
+        "equipe gold",
+        "time gold",
+        "gold",
+        "alfa e bravo"
+      ],
+      "asr_phrases": [
+        "todos",
+        "todo mundo",
+        "equipe toda",
+        "time todo",
+        "esquadrão",
+        "geral",
+        "pessoal",
+        "tropa",
+        "equipe ouro",
+        "time ouro",
+        "ouro",
+        "dourado",
+        "equipe gold",
+        "time gold",
+        "gold",
+        "alfa e bravo"
+      ]
+    },
+    "blue": {
+      "keys": [
+        "F14"
+      ],
+      "vanilla_keys": [
+        "F6"
+      ],
+      "description": "Seleciona a equipe Azul (Blue).",
+      "phrases": [
+        "azul",
+        "equipe azul",
+        "time azul",
+        "os azuis",
+        "blue",
+        "equipe blue",
+        "time blue"
+      ],
+      "asr_phrases": [
+        "azul",
+        "equipe azul",
+        "time azul",
+        "os azuis",
+        "blue",
+        "equipe blue",
+        "time blue"
+      ]
+    },
+    "red": {
+      "keys": [
+        "F15"
+      ],
+      "vanilla_keys": [
+        "F7"
+      ],
+      "description": "Seleciona a equipe Vermelha (Red).",
+      "phrases": [
+        "vermelho",
+        "vermelha",
+        "equipe vermelho",
+        "equipe vermelha",
+        "time vermelho",
+        "time vermelha",
+        "os vermelhos",
+        "red",
+        "equipe red",
+        "time red"
+      ],
+      "asr_phrases": [
+        "vermelho",
+        "vermelha",
+        "equipe vermelho",
+        "equipe vermelha",
+        "time vermelho",
+        "time vermelha",
+        "os vermelhos"
+      ]
+    }
+  },
+  "commands": {
+    "fall_in": {
+      "keys": [
+        "F16"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Reagrupar e seguir o líder (Fall In).",
+      "phrases": [
+        "vem comigo",
+        "me segue",
+        "sigam-me",
+        "me sigam",
+        "reagrupar",
+        "reagrupem",
+        "comigo",
+        "junto comigo",
+        "formar",
+        "venham",
+        "siga",
+        "juntem",
+        "fall in"
+      ],
+      "asr_phrases": [
+        "vem comigo",
+        "me segue",
+        "sigam me",
+        "me sigam",
+        "reagrupar",
+        "reagrupem",
+        "comigo",
+        "junto comigo",
+        "formar",
+        "venham",
+        "siga",
+        "juntem"
+      ]
+    },
+    "hold": {
+      "keys": [
+        "F17"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Aguardar e manter posição atual (Hold).",
+      "phrases": [
+        "fica aqui",
+        "fiquem aqui",
+        "segura",
+        "segurar",
+        "espera",
+        "esperem",
+        "aguardar",
+        "aguarda",
+        "aguarde",
+        "segurar posição",
+        "manter posição",
+        "mantém posição",
+        "parar",
+        "parem",
+        "fica aí",
+        "não sai daí",
+        "hold",
+        "hold position"
+      ],
+      "asr_phrases": [
+        "fica aqui",
+        "fiquem aqui",
+        "segura",
+        "segurar",
+        "espera",
+        "esperem",
+        "aguardar",
+        "aguarda",
+        "aguarde",
+        "segurar posição",
+        "manter posição",
+        "mantém posição",
+        "parar",
+        "parem",
+        "fica aí",
+        "não sai daí"
+      ]
+    },
+    "move_to": {
+      "keys": [
+        "F18"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "3"
+      ],
+      "description": "Avançar ou mover para o ponto mirado (Move To).",
+      "phrases": [
+        "avança",
+        "avançar",
+        "avancem",
+        "vai lá",
+        "mover",
+        "movam-se",
+        "ir para",
+        "vai para",
+        "sigam para",
+        "vão para lá",
+        "move para lá",
+        "anda",
+        "avanço",
+        "move to"
+      ],
+      "asr_phrases": [
+        "avança",
+        "avançar",
+        "avancem",
+        "vai lá",
+        "mover",
+        "movam se",
+        "ir para",
+        "vai para",
+        "sigam para",
+        "vão para lá",
+        "move para lá",
+        "anda",
+        "avanço"
+      ]
+    },
+    "cover": {
+      "keys": [
+        "F19"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "3"
+      ],
+      "description": "Dar cobertura e vigiar área ou ângulo mirado (Cover).",
+      "phrases": [
+        "cobre aqui",
+        "cobrir área",
+        "cobrir",
+        "cobre",
+        "dar cobertura",
+        "cobre esse ângulo",
+        "cobre o ângulo",
+        "vigiar área",
+        "vigiar aqui",
+        "proteger área",
+        "cobre ali",
+        "cobertura",
+        "cover area"
+      ],
+      "asr_phrases": [
+        "cobre aqui",
+        "cobrir área",
+        "cobrir",
+        "cobre",
+        "dar cobertura",
+        "cobre esse ângulo",
+        "cobre o ângulo",
+        "vigiar área",
+        "vigiar aqui",
+        "proteger área",
+        "cobre ali",
+        "cobertura"
+      ]
+    },
+    "stack_up": {
+      "keys": [
+        "F20"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "4"
+      ],
+      "description": "Alinhar e posicionar na porta para entrada (Stack Up).",
+      "phrases": [
+        "alinha",
+        "alinhar",
+        "alinha na porta",
+        "alinhar na porta",
+        "posicionar",
+        "posicionar na porta",
+        "encostar na porta",
+        "preparar na porta",
+        "em posição",
+        "colar na porta",
+        "stack up"
+      ],
+      "asr_phrases": [
+        "alinha",
+        "alinhar",
+        "alinha na porta",
+        "alinhar na porta",
+        "posicionar",
+        "posicionar na porta",
+        "encostar na porta",
+        "preparar na porta",
+        "em posição",
+        "colar na porta"
+      ]
+    },
+    "check_traps": {
+      "keys": [
+        "F21"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Verificar se há armadilhas na porta (Check for Traps).",
+      "phrases": [
+        "olha armadilha",
+        "checa armadilha",
+        "checar armadilhas",
+        "verificar armadilhas",
+        "procurar armadilha",
+        "tem armadilha",
+        "checar fio",
+        "ver se tem bomba",
+        "inspecionar armadilha",
+        "check traps"
+      ],
+      "asr_phrases": [
+        "olha armadilha",
+        "checa armadilha",
+        "checar armadilhas",
+        "verificar armadilhas",
+        "procurar armadilha",
+        "tem armadilha",
+        "checar fio",
+        "ver se tem bomba",
+        "inspecionar armadilha"
+      ]
+    },
+    "disarm_trap": {
+      "keys": [
+        "F22"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "6"
+      ],
+      "description": "Desarmar armadilha instalada na porta (Disarm Trap).",
+      "phrases": [
+        "desarma",
+        "desarmar",
+        "desarma armadilha",
+        "desarmar armadilha",
+        "desativar armadilha",
+        "cortar fio",
+        "corta o fio",
+        "desarmar armadilha da porta",
+        "disarm trap"
+      ],
+      "asr_phrases": [
+        "desarma",
+        "desarmar",
+        "desarma armadilha",
+        "desarmar armadilha",
+        "desativar armadilha",
+        "cortar fio",
+        "corta o fio",
+        "desarmar armadilha da porta"
+      ]
+    },
+    "pick_lock": {
+      "keys": [
+        "F23"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "7"
+      ],
+      "description": "Destrancar fechadura com gazua (Pick Lock).",
+      "phrases": [
+        "arromba",
+        "arrombar",
+        "destranca",
+        "destrancar",
+        "destrancar porta",
+        "destrancar a porta",
+        "arrombar fechadura",
+        "abrir fechadura",
+        "usar gazua",
+        "passar gazua",
+        "gazua",
+        "pick lock",
+        "lockpick"
+      ],
+      "asr_phrases": [
+        "arromba",
+        "arrombar",
+        "destranca",
+        "destrancar",
+        "destrancar porta",
+        "destrancar a porta",
+        "arrombar fechadura",
+        "abrir fechadura",
+        "usar gazua",
+        "passar gazua",
+        "gazua"
+      ]
+    },
+    "wedge_door": {
+      "keys": [
+        "F24"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "8"
+      ],
+      "description": "Calçar e bloquear a porta com calço (Wedge Door).",
+      "phrases": [
+        "calça porta",
+        "calçar porta",
+        "calça a porta",
+        "colocar calço",
+        "botar calço",
+        "trava a porta",
+        "travar porta",
+        "bloquear porta",
+        "wedge door",
+        "colocar wedge",
+        "coloca wedge",
+        "bota wedge",
+        "botar wedge"
+      ],
+      "asr_phrases": [
+        "calça porta",
+        "calçar porta",
+        "calça a porta",
+        "colocar calço",
+        "botar calço",
+        "trava a porta",
+        "travar porta",
+        "bloquear porta"
+      ]
+    },
+    "breach_clear": {
+      "keys": [
+        "Shift+F13"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Invadir e limpar a sala sem granada (Breach & Clear).",
+      "phrases": [
+        "invade",
+        "invadir",
+        "invade e limpa",
+        "invadir e limpar",
+        "entra e limpa",
+        "entrar e limpar",
+        "limpar sala",
+        "entrar",
+        "quebra e entra",
+        "breach",
+        "breach and clear"
+      ],
+      "asr_phrases": [
+        "invade",
+        "invadir",
+        "invade e limpa",
+        "invadir e limpar",
+        "entra e limpa",
+        "entrar e limpar",
+        "limpar sala",
+        "entrar",
+        "quebra e entra"
+      ]
+    },
+    "breach_flash": {
+      "keys": [
+        "Shift+F14"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Invadir e limpar usando Flashbang (Breach + Flash).",
+      "phrases": [
+        "invade com flash",
+        "invadir com flash",
+        "entra com flash",
+        "entrar com flash",
+        "flash e entra",
+        "flash e limpa",
+        "bang e entra",
+        "luz e limpa",
+        "invadir com flashbang",
+        "invade com flashbang",
+        "invade com bang",
+        "invadir com bang",
+        "entra com bang",
+        "entrar com bang",
+        "arromba com flash",
+        "arrombar com flash",
+        "arromba com bang",
+        "arrombar com bang",
+        "arrombar com flashbang",
+        "bang e limpa",
+        "flashbang e entra",
+        "breach flash"
+      ],
+      "asr_phrases": [
+        "invade com flash",
+        "invadir com flash",
+        "entra com flash",
+        "entrar com flash",
+        "flash e entra",
+        "flash e limpa",
+        "bang e entra",
+        "luz e limpa",
+        "invadir com flash bang",
+        "flash bang e entra"
+      ]
+    },
+    "breach_gas": {
+      "keys": [
+        "Shift+F15"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "4"
+      ],
+      "description": "Invadir e limpar usando Gás CS (Breach + CS Gas).",
+      "phrases": [
+        "invade com gás",
+        "invadir com gás",
+        "entra com gás",
+        "entrar com gás",
+        "gás e entra",
+        "gás e limpa",
+        "invadir com lacrimogêneo",
+        "invade com fumaça",
+        "breach gas"
+      ],
+      "asr_phrases": [
+        "invade com gás",
+        "invadir com gás",
+        "entra com gás",
+        "entrar com gás",
+        "gás e entra",
+        "gás e limpa",
+        "invadir com lacrimogêneo",
+        "invade com fumaça"
+      ]
+    },
+    "breach_c2_flash": {
+      "keys": [
+        "Shift+F16"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Detonar porta com C2 e lançar Flashbang (Breach C2 + Flash).",
+      "phrases": [
+        "c2 e flash",
+        "c2 com flash",
+        "c2 flash",
+        "explode c2 com flash",
+        "detona c2 com flash",
+        "detonar c2 e flash",
+        "c2 e flashbang",
+        "c2 com flashbang",
+        "c2 e bang",
+        "c2 com bang",
+        "arromba com c2 e flash",
+        "arrombar com c2 e flash",
+        "arromba com c2 e flashbang",
+        "arrombar com c2 e flashbang",
+        "arromba com c2 e bang",
+        "arrombar com c2 e bang",
+        "invade com c2 e flash",
+        "invadir com c2 e flash",
+        "invade com c2 e flashbang",
+        "invadir com c2 e flashbang",
+        "invade com c2 e bang",
+        "invadir com c2 e bang",
+        "arrombar com c4 e flashbang",
+        "arromba com c4 e flashbang",
+        "arromba com c4 e flash",
+        "arromba com c4 e bang",
+        "c4 e flash",
+        "c4 e flashbang",
+        "c4 e bang",
+        "breach c2 flash"
+      ],
+      "asr_phrases": [
+        "cê dois e flash",
+        "c dois e flash",
+        "cê dois com flash",
+        "detona cê dois com flash",
+        "explode cê dois com flash"
+      ]
+    },
+    "breach_shotgun_flash": {
+      "keys": [
+        "Shift+F17"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "6"
+      ],
+      "description": "Arrombar porta com escopeta e lançar Flashbang (Shotgun + Flash).",
+      "phrases": [
+        "escopeta e flash",
+        "escopeta com flash",
+        "doze e flash",
+        "doze com flash",
+        "shotgun e flash",
+        "shotgun com flash",
+        "escopeta e flashbang",
+        "escopeta com flashbang",
+        "escopeta e bang",
+        "escopeta com bang",
+        "doze e bang",
+        "doze com bang",
+        "arromba com escopeta e flash",
+        "arrombar com escopeta e flash",
+        "arromba com escopeta e flashbang",
+        "arrombar com escopeta e flashbang",
+        "arromba com escopeta e bang",
+        "arrombar com escopeta e bang",
+        "invade com escopeta e flash",
+        "invadir com escopeta e flash",
+        "invade com escopeta e bang",
+        "breach shotgun flash"
+      ],
+      "asr_phrases": [
+        "escopeta e flash",
+        "escopeta com flash",
+        "doze e flash",
+        "doze com flash",
+        "escopeta e flash bang"
+      ]
+    },
+    "deploy_flash": {
+      "keys": [
+        "Shift+F18"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "7"
+      ],
+      "description": "Lançar granada Flashbang no local mirado (Deploy Flashbang).",
+      "phrases": [
+        "joga flash",
+        "jogar flash",
+        "lança flash",
+        "lançar flash",
+        "solta flash",
+        "manda flash",
+        "flash na sala",
+        "joga bang",
+        "jogar bang",
+        "lança bang",
+        "lançar bang",
+        "solta bang",
+        "manda bang",
+        "bang na sala",
+        "flashbang",
+        "jogar flashbang",
+        "granada de luz",
+        "joga luz",
+        "granada atordoante",
+        "deploy flash"
+      ],
+      "asr_phrases": [
+        "joga flash",
+        "jogar flash",
+        "lança flash",
+        "lançar flash",
+        "solta flash",
+        "manda flash",
+        "flash na sala",
+        "joga bang",
+        "flash bang",
+        "jogar flash bang",
+        "granada de luz",
+        "joga luz",
+        "granada atordoante"
+      ]
+    },
+    "deploy_gas": {
+      "keys": [
+        "Shift+F19"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "9"
+      ],
+      "description": "Lançar granada de gás lacrimogêneo CS (Deploy CS Gas).",
+      "phrases": [
+        "joga gás",
+        "jogar gás",
+        "lança gás",
+        "lançar gás",
+        "solta gás",
+        "manda gás",
+        "granada de gás",
+        "gás lacrimogêneo",
+        "joga lacrimogêneo",
+        "joga fumaça",
+        "deploy gas"
+      ],
+      "asr_phrases": [
+        "joga gás",
+        "jogar gás",
+        "lança gás",
+        "lançar gás",
+        "solta gás",
+        "manda gás",
+        "granada de gás",
+        "gás lacrimogêneo",
+        "joga lacrimogêneo",
+        "joga fumaça"
+      ]
+    },
+    "deploy_stinger": {
+      "keys": [
+        "Shift+F20"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "8"
+      ],
+      "description": "Lançar granada Stinger no local mirado (Deploy Stinger).",
+      "phrases": [
+        "joga stinger",
+        "jogar stinger",
+        "lança stinger",
+        "lançar stinger",
+        "solta stinger",
+        "manda stinger",
+        "granada stinger",
+        "granada de borracha",
+        "joga borracha",
+        "lança borracha",
+        "granada de estilhaço",
+        "joga estilhaço",
+        "deploy stinger"
+      ],
+      "asr_phrases": [
+        "granada de borracha",
+        "joga borracha",
+        "lança borracha",
+        "granada de estilhaço",
+        "joga estilhaço"
+      ]
+    },
+    "restrain": {
+      "keys": [
+        "Shift+F21"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Algemar e conter suspeito ou civil (Restrain).",
+      "phrases": [
+        "algema",
+        "algemar",
+        "algema ele",
+        "algema ela",
+        "prende",
+        "prender",
+        "prende ele",
+        "deter",
+        "conter",
+        "colocar algema",
+        "bota algema",
+        "algemado",
+        "restrain"
+      ],
+      "asr_phrases": [
+        "algema",
+        "algemar",
+        "algema ele",
+        "algema ela",
+        "prende",
+        "prender",
+        "prende ele",
+        "deter",
+        "conter",
+        "colocar algema",
+        "bota algema"
+      ]
+    },
+    "search_secure": {
+      "keys": [
+        "Shift+F22"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Vasculhar e proteger o cômodo/área (Search & Secure).",
+      "phrases": [
+        "limpa a área",
+        "limpar área",
+        "vasculhar",
+        "vasculha",
+        "vasculha a área",
+        "procurar e proteger",
+        "vasculhar e proteger",
+        "garantir área",
+        "fazer varredura",
+        "varrer a área",
+        "procurar",
+        "search and secure"
+      ],
+      "asr_phrases": [
+        "limpa a área",
+        "limpar área",
+        "vasculhar",
+        "vasculha",
+        "vasculha a área",
+        "procurar e proteger",
+        "vasculhar e proteger",
+        "garantir área",
+        "fazer varredura",
+        "varrer a área",
+        "procurar"
+      ]
+    },
+    "breach_stinger": {
+      "keys": [
+        "Shift+F23"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "3"
+      ],
+      "description": "Invadir e limpar usando granada Stinger (Breach + Stinger).",
+      "phrases": [
+        "invade com stinger",
+        "invadir com stinger",
+        "entra com stinger",
+        "entrar com stinger",
+        "stinger e entra",
+        "stinger e limpa",
+        "invade com borracha",
+        "invadir com borracha",
+        "borracha e entra",
+        "borracha e limpa",
+        "estilhaço e entra",
+        "estilhaço e limpa",
+        "breach stinger"
+      ],
+      "asr_phrases": [
+        "invade com borracha",
+        "invadir com borracha",
+        "borracha e entra",
+        "borracha e limpa",
+        "estilhaço e entra",
+        "estilhaço e limpa"
+      ]
+    },
+    "yell_compliance": {
+      "keys": [
+        "Shift+F24"
+      ],
+      "vanilla_keys": [
+        "F"
+      ],
+      "description": "Gritar ordem policial de rendição (Yell for Compliance).",
+      "phrases": [
+        "polícia",
+        "mãos na cabeça",
+        "rendam-se",
+        "rende-se",
+        "mãos ao alto",
+        "parado",
+        "no chão",
+        "larga a arma",
+        "gritar",
+        "todo mundo no chão",
+        "parado polícia",
+        "abaixa a arma",
+        "larga tudo",
+        "deita no chão"
+      ],
+      "asr_phrases": [
+        "polícia",
+        "mãos na cabeça",
+        "rendam se",
+        "rende se",
+        "mãos ao alto",
+        "parado",
+        "no chão",
+        "larga a arma",
+        "gritar",
+        "todo mundo no chão",
+        "parado polícia",
+        "abaixa a arma",
+        "deita no chão"
+      ]
+    },
+    "open_door": {
+      "keys": [
+        "Ctrl+F13"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Abrir a porta manualmente sem invadir (Open Door).",
+      "phrases": [
+        "abre a porta",
+        "abrir porta",
+        "abrir a porta",
+        "abre devagar",
+        "empurra a porta",
+        "abrir",
+        "open door"
+      ],
+      "asr_phrases": [
+        "abre a porta",
+        "abrir porta",
+        "abrir a porta",
+        "abre devagar",
+        "empurra a porta",
+        "abrir"
+      ]
+    },
+    "close_door": {
+      "keys": [
+        "Ctrl+F14"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Fechar a porta mirado (Close Door).",
+      "phrases": [
+        "fecha a porta",
+        "fechar porta",
+        "fechar a porta",
+        "fecha",
+        "fechar",
+        "fecha isso",
+        "close door"
+      ],
+      "asr_phrases": [
+        "fecha a porta",
+        "fechar porta",
+        "fechar a porta",
+        "fecha",
+        "fechar"
+      ]
+    },
+    "mirror_door": {
+      "keys": [
+        "Ctrl+F15"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Passar câmera/espelho Optiwand por baixo da porta (Mirror Door).",
+      "phrases": [
+        "passa o espelho",
+        "passar espelho",
+        "espelho na porta",
+        "espelho embaixo da porta",
+        "olhar por baixo",
+        "olhar com espelho",
+        "dar uma espiada",
+        "fibra ótica",
+        "usar câmera",
+        "passa a câmera",
+        "passar câmera",
+        "câmera na porta",
+        "passa optiwand",
+        "optiwand na porta",
+        "optiwand",
+        "mirror",
+        "mirror door"
+      ],
+      "asr_phrases": [
+        "passa o espelho",
+        "passar espelho",
+        "espelho na porta",
+        "espelho embaixo da porta",
+        "olhar por baixo",
+        "olhar com espelho",
+        "dar uma espiada",
+        "fibra ótica",
+        "usar câmera",
+        "passa a câmera",
+        "passar câmera",
+        "câmera na porta"
+      ]
+    },
+    "check_contacts": {
+      "keys": [
+        "Ctrl+F16"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Checar contatos/inimigos no ambiente (Check for Contacts).",
+      "phrases": [
+        "checar contatos",
+        "checa contatos",
+        "verificar contatos",
+        "ver contatos",
+        "procurar inimigos",
+        "checar inimigos",
+        "ver suspeitos",
+        "checar suspeitos",
+        "olhar contatos",
+        "tem alguém aí",
+        "check contacts"
+      ],
+      "asr_phrases": [
+        "checar contatos",
+        "checa contatos",
+        "verificar contatos",
+        "ver contatos",
+        "procurar inimigos",
+        "checar inimigos",
+        "ver suspeitos",
+        "checar suspeitos",
+        "olhar contatos",
+        "tem alguém aí"
+      ]
+    },
+    "remove_wedge": {
+      "keys": [
+        "Ctrl+F17"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "8"
+      ],
+      "description": "Remover o calço instalado na porta (Remove Wedge).",
+      "phrases": [
+        "tira o calço",
+        "tirar calço",
+        "remover calço",
+        "remove o calço",
+        "tira a trava",
+        "tirar trava",
+        "remover trava",
+        "remove wedge",
+        "tirar wedge"
+      ],
+      "asr_phrases": [
+        "tira o calço",
+        "tirar calço",
+        "remover calço",
+        "remove o calço",
+        "tira a trava",
+        "tirar trava",
+        "remover trava"
+      ]
+    },
+    "disarm_standalone_trap": {
+      "keys": [
+        "Ctrl+F18"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "6"
+      ],
+      "description": "Desarmar armadilha ou explosivo avulso no chão (Disarm Standalone Trap).",
+      "phrases": [
+        "desarmar bomba",
+        "desarma a bomba",
+        "desativar bomba",
+        "desarmar explosivo",
+        "desarma explosivo",
+        "desarmar mina",
+        "armadilha isolada",
+        "armadilha solta",
+        "desarma armadilha isolada",
+        "desarmar armadilha isolada",
+        "desarma armadilha solta",
+        "desarmar armadilha solta",
+        "disarm standalone trap",
+        "desarmar armadilha no chão",
+        "desarma armadilha no chão",
+        "armadilha no chão",
+        "desarmar bomba no chão"
+      ],
+      "asr_phrases": [
+        "desarmar bomba",
+        "desarma a bomba",
+        "desativar bomba",
+        "desarmar explosivo",
+        "desarma explosivo",
+        "desarmar mina",
+        "armadilha isolada",
+        "armadilha solta",
+        "desarma armadilha isolada",
+        "desarmar armadilha isolada",
+        "desarma armadilha solta",
+        "desarmar armadilha solta",
+        "desarmar armadilha no chão",
+        "desarma armadilha no chão",
+        "armadilha no chão",
+        "desarmar bomba no chão"
+      ]
+    },
+    "breach_ram": {
+      "keys": [
+        "Ctrl+F19"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Arrombar e invadir com aríete sem granada (Breach Ram).",
+      "phrases": [
+        "aríete na porta",
+        "usar aríete",
+        "usa o aríete",
+        "aríete e entra",
+        "derruba com aríete",
+        "invade com aríete",
+        "arromba com aríete",
+        "arrombar com aríete",
+        "arromba com ram",
+        "aríete",
+        "ram na porta",
+        "usa o ram",
+        "invade com ram",
+        "battering ram",
+        "breach ram"
+      ],
+      "asr_phrases": [
+        "aríete na porta",
+        "usar aríete",
+        "usa o aríete",
+        "aríete e entra",
+        "derruba com aríete",
+        "invade com aríete",
+        "arromba com aríete",
+        "arrombar com aríete",
+        "arromba com ram",
+        "aríete",
+        "ram na porta",
+        "usa o ram",
+        "invade com ram"
+      ]
+    },
+    "breach_ram_flash": {
+      "keys": [
+        "Ctrl+F20"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Arrombar com aríete e lançar Flashbang (Breach Ram + Flash).",
+      "phrases": [
+        "aríete e flash",
+        "aríete com flash",
+        "ram e flash",
+        "ram com flash",
+        "aríete e flashbang",
+        "aríete com flashbang",
+        "aríete e bang",
+        "aríete com bang",
+        "arromba com aríete e flash",
+        "arrombar com aríete e flash",
+        "arromba com aríete e flashbang",
+        "arrombar com aríete e flashbang",
+        "arromba com aríete e bang",
+        "arrombar com aríete e bang",
+        "invade com aríete e flash",
+        "invadir com aríete e flash",
+        "invade com aríete e bang",
+        "derruba com aríete e flash",
+        "breach ram flash"
+      ],
+      "asr_phrases": [
+        "aríete e flash",
+        "aríete com flash",
+        "ram e flash",
+        "ram com flash",
+        "aríete e flash bang",
+        "derruba com aríete e flash"
+      ]
+    },
+    "breach_c2": {
+      "keys": [
+        "Ctrl+F21"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Detonar porta com explosivo C2 sem granada (Breach C2).",
+      "phrases": [
+        "invade com c2",
+        "arromba com c2",
+        "arrombar com c2",
+        "detona c2",
+        "detonar c2",
+        "c2 e entra",
+        "c2 e limpa",
+        "explode a porta",
+        "explodir porta",
+        "detona a porta",
+        "detonar porta",
+        "explode com c2",
+        "explodir com c2",
+        "detonar e entrar",
+        "usa c2",
+        "usar c2",
+        "breach c2",
+        "c2 puro",
+        "c2 sem granada"
+      ],
+      "asr_phrases": [
+        "invade com cê dois",
+        "arromba com cê dois",
+        "arrombar com cê dois",
+        "detona cê dois",
+        "detonar cê dois",
+        "cê dois e entra",
+        "cê dois e limpa",
+        "c dois e entra",
+        "explode a porta",
+        "explodir porta",
+        "detona a porta",
+        "detonar porta",
+        "detonar e entrar",
+        "usa cê dois",
+        "usar cê dois",
+        "cê dois puro",
+        "c dois puro"
+      ]
+    },
+    "breach_c2_stinger": {
+      "keys": [
+        "Ctrl+F22"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Detonar porta com C2 e lançar Stinger (Breach C2 + Stinger).",
+      "phrases": [
+        "c2 e stinger",
+        "c2 com stinger",
+        "c2 stinger",
+        "explode c2 com stinger",
+        "detona c2 com stinger",
+        "c2 com borracha",
+        "c2 e borracha",
+        "detona c2 com borracha",
+        "c2 com estilhaço",
+        "arromba com c2 e stinger",
+        "arrombar com c2 e stinger",
+        "invade com c2 e stinger",
+        "invadir com c2 e stinger",
+        "arrombar com c4 e stinger",
+        "c4 e stinger",
+        "breach c2 stinger"
+      ],
+      "asr_phrases": [
+        "cê dois e borracha",
+        "cê dois com borracha",
+        "c dois com borracha",
+        "detona cê dois com borracha",
+        "cê dois com estilhaço"
+      ]
+    },
+    "breach_c2_gas": {
+      "keys": [
+        "Ctrl+F23"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "5"
+      ],
+      "description": "Detonar porta com C2 e lançar Gás CS (Breach C2 + CS Gas).",
+      "phrases": [
+        "c2 e gás",
+        "c2 com gás",
+        "c2 gás",
+        "explode c2 com gás",
+        "detona c2 com gás",
+        "c2 com lacrimogêneo",
+        "arromba com c2 e gás",
+        "arrombar com c2 e gás",
+        "invade com c2 e gás",
+        "invadir com c2 e gás",
+        "arrombar com c4 e gás",
+        "c4 e gás",
+        "breach c2 gas"
+      ],
+      "asr_phrases": [
+        "cê dois e gás",
+        "cê dois com gás",
+        "c dois com gás",
+        "detona cê dois com gás",
+        "cê dois com lacrimogêneo"
+      ]
+    },
+    "breach_shotgun": {
+      "keys": [
+        "Ctrl+F24"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "6"
+      ],
+      "description": "Arrombar porta com escopeta sem granada (Breach Shotgun).",
+      "phrases": [
+        "invade com escopeta",
+        "invadir com escopeta",
+        "arromba com escopeta",
+        "arrombar com escopeta",
+        "arromba com shotgun",
+        "arromba na shotgun",
+        "escopeta na porta",
+        "doze na porta",
+        "abre na doze",
+        "arromba na doze",
+        "escopeta e entra",
+        "doze e entra",
+        "shotgun na porta",
+        "invade com shotgun",
+        "invade com doze",
+        "breach shotgun"
+      ],
+      "asr_phrases": [
+        "invade com escopeta",
+        "invadir com escopeta",
+        "arromba com escopeta",
+        "arrombar com escopeta",
+        "escopeta na porta",
+        "doze na porta",
+        "abre na doze",
+        "arromba na doze",
+        "escopeta e entra",
+        "doze e entra",
+        "invade com doze"
+      ]
+    },
+    "breach_shotgun_stinger": {
+      "keys": [
+        "Alt+F13"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "6"
+      ],
+      "description": "Arrombar com escopeta e lançar Stinger (Shotgun + Stinger).",
+      "phrases": [
+        "escopeta e stinger",
+        "escopeta com stinger",
+        "doze e stinger",
+        "doze com stinger",
+        "shotgun e stinger",
+        "shotgun com stinger",
+        "escopeta com borracha",
+        "escopeta e borracha",
+        "doze com borracha",
+        "doze e borracha",
+        "escopeta com estilhaço",
+        "arromba com escopeta e stinger",
+        "arrombar com escopeta e stinger",
+        "invade com escopeta e stinger",
+        "invadir com escopeta e stinger",
+        "breach shotgun stinger"
+      ],
+      "asr_phrases": [
+        "escopeta com borracha",
+        "escopeta e borracha",
+        "doze com borracha",
+        "doze e borracha",
+        "escopeta com estilhaço"
+      ]
+    },
+    "breach_open_flash": {
+      "keys": [
+        "Alt+F14"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Abrir porta e lançar Flashbang para limpar (Open + Flash).",
+      "phrases": [
+        "abre e joga flash",
+        "abrir e jogar flash",
+        "abre com flash",
+        "abrir com flash",
+        "abre e flash",
+        "abrir e flash",
+        "abre flash e entra",
+        "abre e joga bang",
+        "abrir e jogar bang",
+        "abre com bang",
+        "abrir com bang",
+        "abre e bang",
+        "abre e joga flashbang",
+        "open and flash"
+      ],
+      "asr_phrases": [
+        "abre e joga flash",
+        "abrir e jogar flash",
+        "abre com flash",
+        "abrir com flash",
+        "abre e flash",
+        "abrir e flash",
+        "abre flash e entra"
+      ]
+    },
+    "stack_up_left": {
+      "keys": [
+        "Alt+F15"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "4"
+      ],
+      "description": "Alinhar na lateral esquerda da porta (Stack Up Left).",
+      "phrases": [
+        "alinha na esquerda",
+        "alinhar à esquerda",
+        "alinha esquerda",
+        "posicionar na esquerda",
+        "encostar na esquerda",
+        "na esquerda da porta",
+        "pela esquerda",
+        "vai pra esquerda",
+        "vai para esquerda",
+        "stack up esquerda",
+        "stack up left"
+      ],
+      "asr_phrases": [
+        "alinha na esquerda",
+        "alinhar à esquerda",
+        "alinha esquerda",
+        "posicionar na esquerda",
+        "encostar na esquerda",
+        "na esquerda da porta",
+        "pela esquerda",
+        "vai pra esquerda",
+        "vai para esquerda"
+      ]
+    },
+    "stack_up_right": {
+      "keys": [
+        "Alt+F16"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "4"
+      ],
+      "description": "Alinhar na lateral direita da porta (Stack Up Right).",
+      "phrases": [
+        "alinha na direita",
+        "alinhar à direita",
+        "alinha direita",
+        "posicionar na direita",
+        "encostar na direita",
+        "na direita da porta",
+        "pela direita",
+        "vai pra direita",
+        "vai para direita",
+        "stack up direita",
+        "stack up right"
+      ],
+      "asr_phrases": [
+        "alinha na direita",
+        "alinhar à direita",
+        "alinha direita",
+        "posicionar na direita",
+        "encostar na direita",
+        "na direita da porta",
+        "pela direita",
+        "vai pra direita",
+        "vai para direita"
+      ]
+    },
+    "stack_up_split": {
+      "keys": [
+        "Alt+F17"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "4"
+      ],
+      "description": "Dividir a equipe nos dois lados da porta (Stack Up Split).",
+      "phrases": [
+        "alinha dividido",
+        "alinhar dividido",
+        "dividir na porta",
+        "dois lados da porta",
+        "metade de cada lado",
+        "um de cada lado",
+        "em duplas na porta",
+        "dividir porta",
+        "stack up dividido",
+        "stack up split"
+      ],
+      "asr_phrases": [
+        "alinha dividido",
+        "alinhar dividido",
+        "dividir na porta",
+        "dois lados da porta",
+        "metade de cada lado",
+        "um de cada lado",
+        "em duplas na porta",
+        "dividir porta"
+      ]
+    },
+    "fall_in_diamond": {
+      "keys": [
+        "Alt+F18"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Reagrupar em formação diamante (Fall In Diamond).",
+      "phrases": [
+        "formação diamante",
+        "formar diamante",
+        "em diamante",
+        "reagrupar em diamante",
+        "diamante",
+        "fall in diamante",
+        "fall in diamond"
+      ],
+      "asr_phrases": [
+        "formação diamante",
+        "formar diamante",
+        "em diamante",
+        "reagrupar em diamante",
+        "diamante"
+      ]
+    },
+    "fall_in_wedge": {
+      "keys": [
+        "Alt+F19"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Reagrupar em formação em cunha (Fall In Wedge).",
+      "phrases": [
+        "formação em cunha",
+        "formação cunha",
+        "formar cunha",
+        "em cunha",
+        "reagrupar em cunha",
+        "cunha",
+        "formação wedge",
+        "fall in wedge"
+      ],
+      "asr_phrases": [
+        "formação em cunha",
+        "formação cunha",
+        "formar cunha",
+        "em cunha",
+        "reagrupar em cunha",
+        "cunha"
+      ]
+    },
+    "collect_evidence": {
+      "keys": [
+        "Alt+F20"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Recolher arma ou evidência do chão (Collect Evidence).",
+      "phrases": [
+        "coletar evidências",
+        "coletar evidência",
+        "coleta evidência",
+        "pegar evidência",
+        "pegar arma do chão",
+        "coleta arma do chão",
+        "coletar arma do chão",
+        "recolher arma",
+        "recolhe a arma",
+        "recolher evidência",
+        "recolher armamento",
+        "ensacar arma",
+        "pegar prova",
+        "collect evidence"
+      ],
+      "asr_phrases": [
+        "coletar evidências",
+        "coletar evidência",
+        "coleta evidência",
+        "pegar evidência",
+        "pegar arma do chão",
+        "coleta arma do chão",
+        "coletar arma do chão",
+        "recolher arma",
+        "recolhe a arma",
+        "recolher evidência",
+        "recolher armamento",
+        "ensacar arma",
+        "pegar prova"
+      ]
+    },
+    "report_target": {
+      "keys": [
+        "Alt+F21"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "2"
+      ],
+      "description": "Reportar suspeito, refém ou corpo para a central TOC (Report Target).",
+      "phrases": [
+        "reportar alvo",
+        "reporta alvo",
+        "reportar",
+        "reporta",
+        "avisar central",
+        "informar toc",
+        "reportar corpo",
+        "reportar suspeito",
+        "reportar refém",
+        "reportar civil",
+        "chamar central",
+        "report target"
+      ],
+      "asr_phrases": [
+        "reportar alvo",
+        "reporta alvo",
+        "reportar",
+        "reporta",
+        "avisar central",
+        "reportar corpo",
+        "reportar suspeito",
+        "reportar refém",
+        "reportar civil",
+        "chamar central"
+      ]
+    },
+    "drop_chemlight": {
+      "keys": [
+        "Alt+F22"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "9"
+      ],
+      "description": "Soltar bastão luminoso chemlight para marcar área (Drop Chemlight).",
+      "phrases": [
+        "joga bastão",
+        "bastão luminoso",
+        "bastão químico",
+        "jogar chemlight",
+        "solta chemlight",
+        "chemlight",
+        "marca a sala",
+        "marcar sala",
+        "luz química",
+        "jogar sinalizador",
+        "sinalizador neon",
+        "drop chemlight"
+      ],
+      "asr_phrases": [
+        "joga bastão",
+        "bastão luminoso",
+        "bastão químico",
+        "marca a sala",
+        "marcar sala",
+        "luz química",
+        "jogar sinalizador",
+        "sinalizador neon"
+      ]
+    },
+    "deploy_shield": {
+      "keys": [
+        "Alt+F23"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "9"
+      ],
+      "description": "Sacar e posicionar escudo balístico à frente (Deploy Shield).",
+      "phrases": [
+        "puxar escudo",
+        "puxa o escudo",
+        "sacar escudo",
+        "usar escudo",
+        "escudo na frente",
+        "escudo balístico",
+        "escudo",
+        "puxa shield",
+        "shield na frente",
+        "deploy shield",
+        "shield"
+      ],
+      "asr_phrases": [
+        "puxar escudo",
+        "puxa o escudo",
+        "sacar escudo",
+        "usar escudo",
+        "escudo na frente",
+        "escudo balístico",
+        "escudo"
+      ]
+    },
+    "turn_around": {
+      "keys": [
+        "Alt+F24"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "1"
+      ],
+      "description": "Ordenar virar de costas ou olhar a retaguarda (Turn Around).",
+      "phrases": [
+        "vira de costas",
+        "virar de costas",
+        "dá meia volta",
+        "meia volta",
+        "olha para trás",
+        "vira para trás",
+        "olhar retaguarda",
+        "cobrir retaguarda",
+        "turn around"
+      ],
+      "asr_phrases": [
+        "vira de costas",
+        "virar de costas",
+        "dá meia volta",
+        "meia volta",
+        "olha para trás",
+        "vira para trás",
+        "olhar retaguarda",
+        "cobrir retaguarda",
+        "turn around"
+      ]
+    },
+    "execute_queued": {
+      "keys": [
+        "Ctrl+Shift+F13"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "0"
+      ],
+      "description": "Executar comandos enfileirados (Execute Queued Commands).",
+      "phrases": [
+        "executar",
+        "executa",
+        "executar fila",
+        "executa a fila",
+        "executar ordem",
+        "executar ordens",
+        "executar comando",
+        "cumprir ordens",
+        "pode ir",
+        "sinal verde",
+        "confirmar ordem",
+        "execute"
+      ],
+      "asr_phrases": [
+        "executar",
+        "executa",
+        "executar fila",
+        "executa a fila",
+        "executar ordem",
+        "executar ordens",
+        "executar comando",
+        "cumprir ordens",
+        "pode ir",
+        "sinal verde",
+        "confirmar ordem"
+      ]
+    },
+    "clear_queued": {
+      "keys": [
+        "Ctrl+Shift+F14"
+      ],
+      "vanilla_keys": [
+        "Z",
+        "0"
+      ],
+      "description": "Cancelar e limpar fila de comandos (Clear Queued Commands).",
+      "phrases": [
+        "cancelar",
+        "cancela",
+        "cancelar fila",
+        "cancelar ordem",
+        "cancelar ordens",
+        "abortar",
+        "aborta",
+        "esvaziar fila",
+        "apagar fila",
+        "anular ordem",
+        "desfazer ordem",
+        "cancela tudo",
+        "clear queue",
+        "limpar fila",
+        "limpa fila",
+        "limpar ordens",
+        "limpa ordens"
+      ],
+      "asr_phrases": [
+        "cancelar",
+        "cancela",
+        "cancelar fila",
+        "cancelar ordem",
+        "cancelar ordens",
+        "abortar",
+        "aborta",
+        "esvaziar fila",
+        "apagar fila",
+        "anular ordem",
+        "desfazer ordem",
+        "cancela tudo",
+        "limpar fila",
+        "limpa fila",
+        "limpar ordens",
+        "limpa ordens"
+      ]
+    },
+    "deploy_taser": {
+      "keys": ["Ctrl+Shift+F15"],
+      "vanilla_keys": ["Z", "1"],
+      "description": "Ordenar uso de Taser no alvo mirado (Deploy Taser).",
+      "phrases": [
+        "usa o taser",
+        "usar taser",
+        "atira taser",
+        "manda taser",
+        "taser nele",
+        "taser nela",
+        "choque nele",
+        "choque nela",
+        "deploy taser"
+      ],
+      "asr_phrases": ["choque nele", "choque nela"]
+    },
+    "deploy_pepperspray": {
+      "keys": ["Ctrl+Shift+F16"],
+      "vanilla_keys": ["Z", "2"],
+      "description": "Ordenar uso de Spray de Pimenta no alvo (Deploy Pepper Spray).",
+      "phrases": [
+        "spray de pimenta",
+        "usa o spray",
+        "usar spray",
+        "joga spray",
+        "pimenta nele",
+        "gás de pimenta",
+        "deploy pepperspray"
+      ],
+      "asr_phrases": ["spray de pimenta", "usa o spray", "usar spray", "joga spray", "pimenta nele"]
+    },
+    "deploy_pepperball": {
+      "keys": ["Ctrl+Shift+F17"],
+      "vanilla_keys": ["Z", "3"],
+      "description": "Ordenar disparo de Pepperball no alvo (Deploy Pepperball).",
+      "phrases": [
+        "usa pepperball",
+        "usar pepperball",
+        "atira pepperball",
+        "bala de pimenta",
+        "pepperball nele",
+        "deploy pepperball"
+      ],
+      "asr_phrases": ["bala de pimenta"]
+    },
+    "deploy_beanbag": {
+      "keys": ["Ctrl+Shift+F18"],
+      "vanilla_keys": ["Z", "4"],
+      "description": "Ordenar disparo de Beanbag / elastômero no alvo (Deploy Beanbag).",
+      "phrases": [
+        "usa beanbag",
+        "usar beanbag",
+        "atira beanbag",
+        "bala de borracha",
+        "tiro de borracha",
+        "beanbag nele",
+        "deploy beanbag"
+      ],
+      "asr_phrases": ["bala de borracha", "tiro de borracha"]
+    },
+    "melee_target": {
+      "keys": ["Ctrl+Shift+F19"],
+      "vanilla_keys": ["Z", "5"],
+      "description": "Ordenar golpe corpo a corpo / coronhada no alvo (Melee Target).",
+      "phrases": [
+        "coronhada",
+        "dá coronhada",
+        "golpeia",
+        "bate nele",
+        "empurra ele",
+        "melee target"
+      ],
+      "asr_phrases": ["coronhada", "dá coronhada", "golpeia", "bate nele", "empurra ele"]
+    },
+    "scan_slice": {
+      "keys": ["Ctrl+Shift+F20"],
+      "vanilla_keys": ["Z", "6"],
+      "description": "Fatiar a porta pela fresta/abertura (Scan Door Slice).",
+      "phrases": [
+        "fatiar porta",
+        "fatia a porta",
+        "fatiar a porta",
+        "fatiar entrada",
+        "pie the door",
+        "scan slice"
+      ],
+      "asr_phrases": ["fatiar porta", "fatia a porta", "fatiar a porta", "fatiar entrada"]
+    },
+    "scan_snap": {
+      "keys": ["Ctrl+Shift+F21"],
+      "vanilla_keys": ["Z", "7"],
+      "description": "Olhada rápida na porta entreaberta (Scan Door Snap).",
+      "phrases": [
+        "olhada rápida",
+        "dá uma olhada",
+        "espiada rápida",
+        "checa rápido",
+        "scan snap"
+      ],
+      "asr_phrases": ["olhada rápida", "dá uma olhada", "espiada rápida", "checa rápido"]
+    },
+    "holster_shield": {
+      "keys": ["Ctrl+Shift+F22"],
+      "vanilla_keys": ["Z", "8"],
+      "description": "Guardar o escudo balístico e voltar à arma primária (Holster Shield).",
+      "phrases": [
+        "guarda o escudo",
+        "guardar escudo",
+        "guarda escudo",
+        "tira o escudo",
+        "tirar escudo",
+        "recolhe escudo",
+        "holster shield"
+      ],
+      "asr_phrases": ["guarda o escudo", "guardar escudo", "guarda escudo", "tira o escudo", "recolhe escudo"]
+    },
+    "search_secure_room": {
+      "keys": ["Ctrl+Shift+F23"],
+      "vanilla_keys": ["Z", "2"],
+      "description": "Vasculhar e proteger apenas esta sala atual (Search & Secure Room).",
+      "phrases": [
+        "vasculha essa sala",
+        "vasculhar esta sala",
+        "limpa essa sala",
+        "limpar só essa sala",
+        "garantir essa sala",
+        "search room"
+      ],
+      "asr_phrases": ["vasculha essa sala", "vasculhar esta sala", "limpa essa sala", "limpar só essa sala"]
+    },
+    "move_to_exit": {
+      "keys": ["Ctrl+Shift+F24"],
+      "vanilla_keys": ["Z", "1"],
+      "description": "Ordenar que civil ou suspeito rendido vá para a saída (Move To Exit).",
+      "phrases": [
+        "manda sair",
+        "mandar para saída",
+        "vai para a saída",
+        "vai pra saída",
+        "leva pra saída",
+        "move to exit"
+      ],
+      "asr_phrases": ["manda sair", "mandar para saída", "vai para a saída", "vai pra saída", "leva pra saída"]
+    },
+    "breach_kick": {
+      "keys": ["Alt+Shift+F13"],
+      "vanilla_keys": ["Z", "1"],
+      "description": "Chutar a porta e invadir sem granada (Kick & Clear).",
+      "phrases": [
+        "chuta a porta",
+        "chutar a porta",
+        "chuta e entra",
+        "chuta e limpa",
+        "derrubar no chute",
+        "invade no chute",
+        "breach kick"
+      ],
+      "asr_phrases": ["chuta a porta", "chutar a porta", "chuta e entra", "chuta e limpa", "invade no chute"]
+    },
+    "breach_kick_flash": {
+      "keys": ["Alt+Shift+F14"],
+      "vanilla_keys": ["Z", "2"],
+      "description": "Chutar a porta e invadir com Flashbang (Kick + Flash).",
+      "phrases": [
+        "chuta com flash",
+        "chutar com flash",
+        "chuta e joga flash",
+        "chuta com bang",
+        "chutar com bang",
+        "kick flash"
+      ],
+      "asr_phrases": ["chuta com flash", "chutar com flash", "chuta e joga flash", "chuta com bang"]
+    },
+    "breach_kick_stinger": {
+      "keys": ["Alt+Shift+F15"],
+      "vanilla_keys": ["Z", "3"],
+      "description": "Chutar a porta e invadir com Stinger (Kick + Stinger).",
+      "phrases": [
+        "chuta com stinger",
+        "chutar com stinger",
+        "chuta e joga stinger",
+        "chuta com borracha",
+        "chutar com borracha",
+        "kick stinger"
+      ],
+      "asr_phrases": ["chuta com borracha", "chutar com borracha"]
+    },
+    "breach_kick_gas": {
+      "keys": ["Alt+Shift+F16"],
+      "vanilla_keys": ["Z", "4"],
+      "description": "Chutar a porta e invadir com Gás CS (Kick + CS Gas).",
+      "phrases": [
+        "chuta com gás",
+        "chutar com gás",
+        "chuta e joga gás",
+        "chuta com lacrimogêneo",
+        "kick gas"
+      ],
+      "asr_phrases": ["chuta com gás", "chutar com gás", "chuta e joga gás"]
+    },
+    "breach_ram_stinger": {
+      "keys": ["Alt+Shift+F17"],
+      "vanilla_keys": ["Z", "3"],
+      "description": "Arrombar com aríete e lançar Stinger (Ram + Stinger).",
+      "phrases": [
+        "aríete e stinger",
+        "aríete com stinger",
+        "ram e stinger",
+        "ram com stinger",
+        "arrombar com aríete e stinger",
+        "derruba com aríete e stinger",
+        "aríete e borracha",
+        "aríete com borracha",
+        "derruba com aríete e borracha"
+      ],
+      "asr_phrases": ["aríete e borracha", "aríete com borracha", "derruba com aríete e borracha"]
+    },
+    "breach_ram_gas": {
+      "keys": ["Alt+Shift+F18"],
+      "vanilla_keys": ["Z", "4"],
+      "description": "Arrombar com aríete e lançar Gás CS (Ram + CS Gas).",
+      "phrases": [
+        "aríete e gás",
+        "aríete com gás",
+        "ram e gás",
+        "ram com gás",
+        "arrombar com aríete e gás",
+        "derruba com aríete e gás"
+      ],
+      "asr_phrases": ["aríete e gás", "aríete com gás", "ram e gás", "arrombar com aríete e gás"]
+    },
+    "breach_shotgun_gas": {
+      "keys": ["Alt+Shift+F19"],
+      "vanilla_keys": ["Z", "4"],
+      "description": "Arrombar com escopeta e lançar Gás CS (Shotgun + CS Gas).",
+      "phrases": [
+        "escopeta e gás",
+        "escopeta com gás",
+        "doze e gás",
+        "doze com gás",
+        "shotgun e gás",
+        "arrombar com escopeta e gás"
+      ],
+      "asr_phrases": ["escopeta e gás", "escopeta com gás", "doze e gás", "arrombar com escopeta e gás"]
+    },
+    "breach_leader": {
+      "keys": ["Alt+Shift+F20"],
+      "vanilla_keys": ["Z", "1"],
+      "description": "Líder abre a entrada e a equipe limpa atrás (Leader & Clear).",
+      "phrases": [
+        "eu lidero",
+        "eu abro",
+        "comigo na frente",
+        "atrás de mim na porta",
+        "líder abre",
+        "breach leader"
+      ],
+      "asr_phrases": ["eu lidero", "eu abro", "comigo na frente", "líder abre"]
+    },
+    "breach_open_stinger": {
+      "keys": ["Alt+Shift+F21"],
+      "vanilla_keys": ["Z", "3"],
+      "description": "Abrir porta e lançar Stinger para limpar (Open + Stinger).",
+      "phrases": [
+        "abre e joga stinger",
+        "abrir e jogar stinger",
+        "abre com stinger",
+        "abrir com stinger",
+        "abre e stinger",
+        "abre e joga borracha",
+        "abrir e jogar borracha",
+        "abre com borracha",
+        "abre e borracha"
+      ],
+      "asr_phrases": ["abre e joga borracha", "abrir e jogar borracha", "abre com borracha", "abre e borracha"]
+    },
+    "breach_open_gas": {
+      "keys": ["Alt+Shift+F22"],
+      "vanilla_keys": ["Z", "4"],
+      "description": "Abrir porta e lançar Gás CS para limpar (Open + CS Gas).",
+      "phrases": [
+        "abre e joga gás",
+        "abrir e jogar gás",
+        "abre com gás",
+        "abrir com gás",
+        "abre e gás"
+      ],
+      "asr_phrases": ["abre e joga gás", "abrir e jogar gás", "abre com gás", "abre e gás"]
+    }
+  }
+}
