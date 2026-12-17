@@ -9,6 +9,7 @@
   "language": "pt",
   "beam_size": 1,
   "mode": "ue4ss",
+  "ipc_mode": "direct",
   "push_to_talk_key": null,
   "mute_toggle_key": "MOUSE4",
   "fuzzy_threshold": 0.78,

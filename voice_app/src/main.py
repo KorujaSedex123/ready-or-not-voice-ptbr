@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from .audio_fx import play_radio_ack, play_radio_muted
+from .ipc_client import is_queued_command, send_direct_command
 from .parser import CommandParser, ParsedCommand, normalize_text
 from .recognizer import VoiceRecognizer, resolve_input_device
 from .win_input import is_key_pressed, is_target_focused, send_key_sequence
@@ -195,9 +196,20 @@ def handle_transcript(
         dedup_state["last_sig"] = dedup_sig
         dedup_state["last_sig_time"] = dedup_now
 
-    hold_ms = int(config.get("key_hold_ms", 50))
-    delay_ms = int(config.get("team_command_delay_ms", 60))
-    send_key_sequence(parsed.keys, hold_ms=hold_ms, inter_key_delay_ms=delay_ms)
+    use_direct = (
+        str(config.get("mode", "ue4ss")).lower() == "ue4ss"
+        and str(config.get("ipc_mode", "keybind")).lower() == "direct"
+    )
+    if use_direct:
+        send_direct_command(
+            team=parsed.team,
+            action=parsed.action,
+            queued=is_queued_command(parsed),
+        )
+    else:
+        hold_ms = int(config.get("key_hold_ms", 50))
+        delay_ms = int(config.get("team_command_delay_ms", 60))
+        send_key_sequence(parsed.keys, hold_ms=hold_ms, inter_key_delay_ms=delay_ms)
     if confirm_beep:
         play_radio_ack()
 
@@ -385,9 +397,15 @@ def main(argv: list[str] | None = None) -> int:
                 if bool(config.get("confirm_beep", True)):
                     play_radio_muted()
                 return False, f"Abra o {target_proc} primeiro"
-            hold_ms = int(config.get("key_hold_ms", 50))
-            delay_ms = int(config.get("team_command_delay_ms", 60))
-            send_key_sequence(list(keys), hold_ms=hold_ms, inter_key_delay_ms=delay_ms)
+            if str(mode).lower() == "ue4ss" and str(config.get("ipc_mode", "keybind")).lower() == "direct":
+                if entry_id in ("gold", "blue", "red"):
+                    send_direct_command(team=entry_id, action="select_team", queued=False)
+                else:
+                    send_direct_command(team=None, action=entry_id, queued=False)
+            else:
+                hold_ms = int(config.get("key_hold_ms", 50))
+                delay_ms = int(config.get("team_command_delay_ms", 60))
+                send_key_sequence(list(keys), hold_ms=hold_ms, inter_key_delay_ms=delay_ms)
             if bool(config.get("confirm_beep", True)):
                 play_radio_ack()
             app_state["last_command"] = f"[Celular] {entry_id}"

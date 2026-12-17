@@ -1603,4 +1603,55 @@ function M.export_squad_loadout()
     return true
 end
 
+---------------------------------------------------------------------------
+-- Direct IPC Command Polling (%TEMP%/ron_voice_cmd.txt)
+---------------------------------------------------------------------------
+
+local direct_team_map = {
+    gold = M.Team.GOLD,
+    blue = M.Team.BLUE,
+    red  = M.Team.RED,
+}
+
+function M.poll_direct_commands()
+    local tmp_dir = os.getenv("TEMP") or os.getenv("TMP") or "."
+    local cmd_path = tmp_dir .. "\\ron_voice_cmd.txt"
+    local f = io.open(cmd_path, "r")
+    if f == nil then
+        return false
+    end
+    local content = f:read("*a")
+    f:close()
+    pcall(os.remove, cmd_path)
+
+    if type(content) ~= "string" or content == "" then
+        return false
+    end
+
+    local ran = false
+    for line in string.gmatch(content, "[^\r\n]+") do
+        local team_str, q_str, action = string.match(line, "^([^|]+)|([^|]+)|(.+)$")
+        if action ~= nil then
+            if direct_team_map[team_str] ~= nil then
+                M.select_team(direct_team_map[team_str])
+            end
+            if q_str == "1" then
+                M.hold()
+            end
+            if action ~= "select_team" and type(M[action]) == "function" then
+                local ok_fn, err_fn = pcall(M[action])
+                if not ok_fn then
+                    log_err(string.format("Direct IPC %s failed: %s", tostring(action), tostring(err_fn)))
+                end
+                ran = true
+            elseif action == "select_team" then
+                ran = true
+            else
+                log_warn(string.format("Direct IPC unknown action: %s", tostring(action)))
+            end
+        end
+    end
+    return ran
+end
+
 return M

@@ -98,8 +98,14 @@ RegisterKeyBind(Key.F21, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_
 RegisterKeyBind(Key.F22, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_safe(commands.breach_open_gas) end) -- Alt+Shift+F22
 
 if type(LoopAsync) == "function" then
-    LoopAsync(2000, function()
-        run_safe(commands.export_squad_loadout)
+    local squad_tick = 0
+    LoopAsync(25, function()
+        run_safe(commands.poll_direct_commands)
+        squad_tick = squad_tick + 1
+        if squad_tick >= 80 then
+            squad_tick = 0
+            run_safe(commands.export_squad_loadout)
+        end
         return false
     end)
 end
