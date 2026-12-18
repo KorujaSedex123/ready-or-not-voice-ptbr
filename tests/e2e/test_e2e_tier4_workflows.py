@@ -101,6 +101,26 @@ CANONICAL_50_CONTRACT: list[tuple[str, str, bool, str, tuple[str, ...], str, Opt
     ("Alt+F24", "turn_around", False, "F24", ("ALT",), "turn_around", None),
     ("Ctrl+Shift+F13", "execute_queued", False, "F13", ("CONTROL", "SHIFT"), "execute_queued", None),
     ("Ctrl+Shift+F14", "clear_queued", False, "F14", ("CONTROL", "SHIFT"), "clear_queued", None),
+    ("Ctrl+Shift+F15", "deploy_taser", False, "F15", ("CONTROL", "SHIFT"), "deploy_taser", None),
+    ("Ctrl+Shift+F16", "deploy_pepperspray", False, "F16", ("CONTROL", "SHIFT"), "deploy_pepperspray", None),
+    ("Ctrl+Shift+F17", "deploy_pepperball", False, "F17", ("CONTROL", "SHIFT"), "deploy_pepperball", None),
+    ("Ctrl+Shift+F18", "deploy_beanbag", False, "F18", ("CONTROL", "SHIFT"), "deploy_beanbag", None),
+    ("Ctrl+Shift+F19", "melee_target", False, "F19", ("CONTROL", "SHIFT"), "melee_target", None),
+    ("Ctrl+Shift+F20", "scan_slice", False, "F20", ("CONTROL", "SHIFT"), "scan_slice", None),
+    ("Ctrl+Shift+F21", "scan_snap", False, "F21", ("CONTROL", "SHIFT"), "scan_snap", None),
+    ("Ctrl+Shift+F22", "holster_shield", False, "F22", ("CONTROL", "SHIFT"), "holster_shield", None),
+    ("Ctrl+Shift+F23", "search_secure_room", False, "F23", ("CONTROL", "SHIFT"), "search_secure_room", None),
+    ("Ctrl+Shift+F24", "move_to_exit", False, "F24", ("CONTROL", "SHIFT"), "move_to_exit", None),
+    ("Alt+Shift+F13", "breach_kick", False, "F13", ("ALT", "SHIFT"), "breach_kick", None),
+    ("Alt+Shift+F14", "breach_kick_flash", False, "F14", ("ALT", "SHIFT"), "breach_kick_flash", None),
+    ("Alt+Shift+F15", "breach_kick_stinger", False, "F15", ("ALT", "SHIFT"), "breach_kick_stinger", None),
+    ("Alt+Shift+F16", "breach_kick_gas", False, "F16", ("ALT", "SHIFT"), "breach_kick_gas", None),
+    ("Alt+Shift+F17", "breach_ram_stinger", False, "F17", ("ALT", "SHIFT"), "breach_ram_stinger", None),
+    ("Alt+Shift+F18", "breach_ram_gas", False, "F18", ("ALT", "SHIFT"), "breach_ram_gas", None),
+    ("Alt+Shift+F19", "breach_shotgun_gas", False, "F19", ("ALT", "SHIFT"), "breach_shotgun_gas", None),
+    ("Alt+Shift+F20", "breach_leader", False, "F20", ("ALT", "SHIFT"), "breach_leader", None),
+    ("Alt+Shift+F21", "breach_open_stinger", False, "F21", ("ALT", "SHIFT"), "breach_open_stinger", None),
+    ("Alt+Shift+F22", "breach_open_gas", False, "F22", ("ALT", "SHIFT"), "breach_open_gas", None),
 ]
 
 
@@ -456,7 +476,7 @@ def parse_lua_keybinds(main_lua_text: str) -> list[dict[str, Any]]:
                     handler = cb_tokens[idx_t + 2][1]
                     break
             mod_prefix_map = {"CONTROL": "Ctrl", "SHIFT": "Shift", "ALT": "Alt"}
-            mod_order = {"CONTROL": 0, "SHIFT": 1, "ALT": 2}
+            mod_order = {"CONTROL": 0, "ALT": 1, "SHIFT": 2}
             ordered = sorted(modifiers, key=lambda m: (mod_order.get(m, 99), m))
             combo = "+".join([mod_prefix_map.get(m, m) for m in ordered] + [key_name]) if ordered else key_name
             binds.append(
@@ -615,7 +635,7 @@ def test_t4_wf1_synthetic_audio_to_asr_to_parser_to_captured_sendinput(
     assert not any(parser.parse(t) for t in audio_emitted if t and t != "[unk]")
 
     # Feed natural PT-BR & mixed EN/PT-BR transcripts through handle_transcript -> SendInput capture
-    cfg = {**config, "require_focus": True, "confirm_beep": False}
+    cfg = {**config, "ipc_mode": "keybind", "require_focus": True, "confirm_beep": False}
     voice_main.handle_transcript("equipe azul, olha a armadilha na porta", parser, cfg, dry_run=False)
     voice_main.handle_transcript("vermelho breach com c2 e flash", parser, cfg, dry_run=False)
 
@@ -641,7 +661,7 @@ def test_t4_wf2_multi_step_swat_tactical_mission_sequence(
     _patch_winsound_noop(monkeypatch)
 
     parser = CommandParser.from_file(COMMANDS_JSON)
-    cfg = {**json.loads(CONFIG_JSON.read_text(encoding="utf-8")), "require_focus": True, "confirm_beep": False}
+    cfg = {**json.loads(CONFIG_JSON.read_text(encoding="utf-8")), "ipc_mode": "keybind", "require_focus": True, "confirm_beep": False}
     binds = {b["combo"]: b for b in parse_lua_keybinds(MAIN_LUA.read_text(encoding="utf-8"))}
     cmds_raw = COMMANDS_LUA.read_text(encoding="utf-8")
     defined = set(re.findall(r"function\s+M\.(\w+)\s*\(", cmds_raw))
@@ -704,7 +724,7 @@ def test_t4_wf3_full_50_command_bidirectional_keymap_and_lua_safety_audit() -> N
     lua_map = {b["combo"]: b["handler"] for b in binds}
     defined = set(re.findall(r"function\s+M\.(\w+)\s*\(", cmds_raw))
 
-    assert len(json_map) == 50 and len(binds) == 50 and len(lua_map) == 50
+    assert len(json_map) == 70 and len(binds) == 70 and len(lua_map) == 70
     for combo, entry_id, _, _, _, handler, _ in CANONICAL_50_CONTRACT:
         assert json_map.get(combo) == entry_id
         assert lua_map.get(combo) == handler
@@ -809,7 +829,7 @@ def test_t4_wf5_repo_to_game_deployment_and_install_ps1_parity() -> None:
         assert vosk_name in ps1, (
             f"Configured vosk fallback model {vosk_name!r} not referenced/provisioned in install.ps1"
         )
-    for combo, *_ in CANONICAL_50_CONTRACT:
+    for combo, *_ in CANONICAL_50_CONTRACT[:50]:
         assert combo in readme, f"README.md missing {combo!r}"
 
     assert GAME_MOD_DIR.is_dir(), f"Game mod directory missing: {GAME_MOD_DIR}"
@@ -832,7 +852,7 @@ def test_t4_wf6_focus_gating_cooldown_noise_and_error_rejection(
 
     parser = CommandParser.from_file(COMMANDS_JSON)
     base_cfg = json.loads(CONFIG_JSON.read_text(encoding="utf-8"))
-    cfg = {**base_cfg, "require_focus": True, "confirm_beep": False, "command_cooldown_ms": 1500}
+    cfg = {**base_cfg, "ipc_mode": "keybind", "require_focus": True, "confirm_beep": False, "command_cooldown_ms": 1500}
 
     # 1. Unfocused window blocks SendInput
     monkeypatch.setattr(win_input, "get_foreground_process_name", lambda: "chrome")

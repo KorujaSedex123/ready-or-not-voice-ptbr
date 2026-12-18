@@ -1288,7 +1288,10 @@ def test_e2e_t2_f8_02_ctrl_shift_boundary_no_extra_multi_mod_collisions() -> Non
     binds = parse_lua_keybinds(MAIN_LUA.read_text(encoding="utf-8"))
     two_mod = [b for b in binds if len(b["modifiers"]) == 2]
     three_plus = [b for b in binds if len(b["modifiers"]) >= 3]
-    assert {b["combo"] for b in two_mod} == {"Ctrl+Shift+F13", "Ctrl+Shift+F14"}
+    expected_two_mod = {f"Ctrl+Shift+F{n}" for n in range(13, 25)} | {
+        f"Shift+Alt+F{n}" for n in range(13, 23)
+    }
+    assert {b["combo"] for b in two_mod} == expected_two_mod
     assert three_plus == []
 
 
@@ -1397,7 +1400,7 @@ def test_e2e_t2_f9_06_commands_ptbr_json_no_duplicate_keys_or_empty_keys() -> No
             keys = _entry_keys(entry)
             assert len(keys) == 1 and keys[0].strip() != "", f"Invalid keys in {sec}.{entry_id}: {keys}"
             all_keys.append(keys[0])
-    assert len(all_keys) == len(set(all_keys)) == 50
+    assert len(all_keys) == len(set(all_keys)) == 70
 
 
 # ===========================================================================

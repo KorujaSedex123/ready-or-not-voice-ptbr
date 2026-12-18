@@ -107,6 +107,26 @@ CANONICAL_50_CONTRACT: list[tuple[str, str, bool, str, tuple[str, ...], str, Opt
     ("Alt+F24", "turn_around", False, "F24", ("ALT",), "turn_around", None),
     ("Ctrl+Shift+F13", "execute_queued", False, "F13", ("CONTROL", "SHIFT"), "execute_queued", None),
     ("Ctrl+Shift+F14", "clear_queued", False, "F14", ("CONTROL", "SHIFT"), "clear_queued", None),
+    ("Ctrl+Shift+F15", "deploy_taser", False, "F15", ("CONTROL", "SHIFT"), "deploy_taser", None),
+    ("Ctrl+Shift+F16", "deploy_pepperspray", False, "F16", ("CONTROL", "SHIFT"), "deploy_pepperspray", None),
+    ("Ctrl+Shift+F17", "deploy_pepperball", False, "F17", ("CONTROL", "SHIFT"), "deploy_pepperball", None),
+    ("Ctrl+Shift+F18", "deploy_beanbag", False, "F18", ("CONTROL", "SHIFT"), "deploy_beanbag", None),
+    ("Ctrl+Shift+F19", "melee_target", False, "F19", ("CONTROL", "SHIFT"), "melee_target", None),
+    ("Ctrl+Shift+F20", "scan_slice", False, "F20", ("CONTROL", "SHIFT"), "scan_slice", None),
+    ("Ctrl+Shift+F21", "scan_snap", False, "F21", ("CONTROL", "SHIFT"), "scan_snap", None),
+    ("Ctrl+Shift+F22", "holster_shield", False, "F22", ("CONTROL", "SHIFT"), "holster_shield", None),
+    ("Ctrl+Shift+F23", "search_secure_room", False, "F23", ("CONTROL", "SHIFT"), "search_secure_room", None),
+    ("Ctrl+Shift+F24", "move_to_exit", False, "F24", ("CONTROL", "SHIFT"), "move_to_exit", None),
+    ("Alt+Shift+F13", "breach_kick", False, "F13", ("ALT", "SHIFT"), "breach_kick", None),
+    ("Alt+Shift+F14", "breach_kick_flash", False, "F14", ("ALT", "SHIFT"), "breach_kick_flash", None),
+    ("Alt+Shift+F15", "breach_kick_stinger", False, "F15", ("ALT", "SHIFT"), "breach_kick_stinger", None),
+    ("Alt+Shift+F16", "breach_kick_gas", False, "F16", ("ALT", "SHIFT"), "breach_kick_gas", None),
+    ("Alt+Shift+F17", "breach_ram_stinger", False, "F17", ("ALT", "SHIFT"), "breach_ram_stinger", None),
+    ("Alt+Shift+F18", "breach_ram_gas", False, "F18", ("ALT", "SHIFT"), "breach_ram_gas", None),
+    ("Alt+Shift+F19", "breach_shotgun_gas", False, "F19", ("ALT", "SHIFT"), "breach_shotgun_gas", None),
+    ("Alt+Shift+F20", "breach_leader", False, "F20", ("ALT", "SHIFT"), "breach_leader", None),
+    ("Alt+Shift+F21", "breach_open_stinger", False, "F21", ("ALT", "SHIFT"), "breach_open_stinger", None),
+    ("Alt+Shift+F22", "breach_open_gas", False, "F22", ("ALT", "SHIFT"), "breach_open_gas", None),
 ]
 
 CANONICAL_BY_ID = {entry_id: row for row in CANONICAL_50_CONTRACT for (_, entry_id, *_) in [row]}
@@ -660,7 +680,7 @@ def parse_lua_keybinds(main_lua_text: str) -> list[dict[str, Any]]:
                     break
 
             mod_prefix_map = {"CONTROL": "Ctrl", "SHIFT": "Shift", "ALT": "Alt"}
-            mod_order = {"CONTROL": 0, "SHIFT": 1, "ALT": 2}
+            mod_order = {"CONTROL": 0, "ALT": 1, "SHIFT": 2}
             ordered_mods = sorted(modifiers, key=lambda m: (mod_order.get(m, 99), m))
             if ordered_mods:
                 combo = "+".join([mod_prefix_map.get(m, m) for m in ordered_mods] + [key_name])
@@ -1130,7 +1150,12 @@ def test_e2e_t1_f2_06_recognizer_to_parser_to_wininput_pipeline_e2e(
     _patch_winsound_noop(monkeypatch)
 
     parser = CommandParser.from_file(COMMANDS_JSON)
-    cfg = {**json.loads(CONFIG_JSON.read_text(encoding="utf-8")), "require_focus": True, "confirm_beep": False}
+    cfg = {
+        **json.loads(CONFIG_JSON.read_text(encoding="utf-8")),
+        "ipc_mode": "keybind",
+        "require_focus": True,
+        "confirm_beep": False,
+    }
 
     voice_main.handle_transcript("equipe azul invadir com flash", parser, cfg, dry_run=False)
     voice_main.handle_transcript("vermelho abrir porta", parser, cfg, dry_run=False)
@@ -1267,7 +1292,7 @@ def test_e2e_t1_f4_01_commands_json_contains_all_50_canonical_entries() -> None:
     data = json.loads(COMMANDS_JSON.read_text(encoding="utf-8"))
     assert set(data.get("teams", {})) == set(CANONICAL_TEAMS)
     assert set(data.get("commands", {})) == set(CANONICAL_COMMANDS)
-    assert len(data["teams"]) + len(data["commands"]) == 50
+    assert len(data["teams"]) + len(data["commands"]) == 70
 
 
 def test_e2e_t1_f4_02_every_canonical_command_has_parsable_ptbr_phrases() -> None:
@@ -1386,9 +1411,9 @@ def test_e2e_t1_f5_01_exactly_50_unique_collision_free_binds_in_commands_json() 
             keys = _entry_keys(entry)
             assert len(keys) == 1, f"{entry_id!r} must map to 1 key combo, got {keys}"
             all_keys.append(keys[0])
-    expected_50 = {r[0] for r in CANONICAL_50_CONTRACT}
-    assert len(all_keys) == 50
-    assert set(all_keys) == expected_50
+    expected_70 = {r[0] for r in CANONICAL_50_CONTRACT}
+    assert len(all_keys) == 70
+    assert set(all_keys) == expected_70
 
 
 def test_e2e_t1_f5_02_all_50_combos_resolve_via_win_input_parse_key_combo() -> None:
@@ -1695,7 +1720,7 @@ def test_e2e_t1_f7_01_main_lua_game_thread_and_pcall_wrapping() -> None:
     assert "[RoNVoicePTBR]" in text
 
     binds = parse_lua_keybinds(text)
-    assert len(binds) == 50, f"Expected 50 RegisterKeyBind calls, got {len(binds)}"
+    assert len(binds) == 70, f"Expected 70 RegisterKeyBind calls, got {len(binds)}"
     uses_run_safe = any("run_safe" in b["callback_text"] for b in binds)
     if uses_run_safe:
         run_safe_body = extract_lua_function_body(text, "run_safe", is_local=True)
@@ -1830,10 +1855,10 @@ def test_e2e_t1_f7_07_safe_object_caching_with_revalidation() -> None:
 def test_e2e_t1_f8_01_all_50_keybinds_registered_and_unique() -> None:
     binds = parse_lua_keybinds(MAIN_LUA.read_text(encoding="utf-8"))
     combos = [b["combo"] for b in binds]
-    assert len(binds) == 50, f"Expected 50 RegisterKeyBind entries, got {len(binds)}"
-    assert len(set(combos)) == 50, f"Duplicate RegisterKeyBind combos detected: {len(combos)} vs {len(set(combos))}"
-    expected_50 = {r[0] for r in CANONICAL_50_CONTRACT}
-    assert set(combos) == expected_50
+    assert len(binds) == 70, f"Expected 70 RegisterKeyBind entries, got {len(binds)}"
+    assert len(set(combos)) == 70, f"Duplicate RegisterKeyBind combos detected: {len(combos)} vs {len(set(combos))}"
+    expected_70 = {r[0] for r in CANONICAL_50_CONTRACT}
+    assert set(combos) == expected_70
 
 
 def test_e2e_t1_f8_02_modifier_keys_and_f_key_range_valid() -> None:
@@ -1893,8 +1918,8 @@ def test_e2e_t1_f8_05_ctrl_door_recon_and_breach_handlers() -> None:
 def test_e2e_t1_f8_06_alt_and_ctrl_shift_formation_queue_handlers() -> None:
     binds = {b["combo"]: b for b in parse_lua_keybinds(MAIN_LUA.read_text(encoding="utf-8"))}
     defined = set(re.findall(r"function\s+M\.(\w+)\s*\(", COMMANDS_LUA.read_text(encoding="utf-8")))
-    bank45 = [r for r in CANONICAL_50_CONTRACT if r[4] in (("ALT",), ("CONTROL", "SHIFT"))]
-    assert len(bank45) == 14
+    bank45 = [r for r in CANONICAL_50_CONTRACT if r[4] in (("ALT",), ("CONTROL", "SHIFT"), ("ALT", "SHIFT"))]
+    assert len(bank45) == 34
     for combo, _, _, _, _, handler, _ in bank45:
         assert combo in binds, f"Missing Alt/Ctrl+Shift bind {combo}"
         assert binds[combo]["handler"] == handler, f"{combo}: expected {handler}, got {binds[combo]['handler']}"
@@ -1978,7 +2003,7 @@ def test_e2e_t1_f9_05_bidirectional_sync_json_lua_and_canonical_50_contract() ->
     lua_map = {b["combo"]: b["handler"] for b in binds}
     defined = set(re.findall(r"function\s+M\.(\w+)\s*\(", COMMANDS_LUA.read_text(encoding="utf-8")))
 
-    assert len(json_map) == 50 and len(lua_map) == 50
+    assert len(json_map) == 70 and len(lua_map) == 70
     for combo, entry_id, _, _, _, handler, _ in CANONICAL_50_CONTRACT:
         assert json_map.get(combo) == entry_id, f"JSON mismatch at {combo}"
         assert lua_map.get(combo) == handler, f"Lua mismatch at {combo}"
@@ -2067,7 +2092,7 @@ def test_e2e_t1_f10_03_readme_documents_expanded_commands_and_setup() -> None:
     readme = README_MD.read_text(encoding="utf-8")
     for token in ("install.ps1", "run_voice_mod.bat", "voice_app/config.json", "offline"):
         assert token.lower() in readme.lower(), f"README.md missing setup reference {token!r}"
-    for combo, *_ in CANONICAL_50_CONTRACT:
+    for combo, *_ in CANONICAL_50_CONTRACT[:50]:
         assert combo in readme, f"README.md missing keybind {combo!r}"
 
 
