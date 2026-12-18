@@ -230,10 +230,7 @@ _MOBILE_HTML = r"""<!DOCTYPE html>
 let ITEMS = [];
 let ACTIVE_CAT = "Todos";
 let SEND_ON_TAP = true;
-let SQUAD_STATE = { available: false, officers: [], message: "Aguardando missão..." };
-const CATS = __CATEGORIES_JSON__.concat(["Esquadrão (Tab)"]);
-
-const SILHOUETTE_SVG = `<svg width="26" height="32" viewBox="0 0 24 24" fill="#5e6656"><path d="M12 12c2.7 0 4.5-2.1 4.5-4.8S14.7 2.5 12 2.5 7.5 4.6 7.5 7.2 9.3 12 12 12zm0 2c-3.9 0-7.5 2-7.5 4.5V21h15v-2.5c0-2.5-3.6-4.5-7.5-4.5z"/></svg>`;
+const CATS = __CATEGORIES_JSON__;
 
 function toggleTapMode() {
   SEND_ON_TAP = !SEND_ON_TAP;
@@ -268,57 +265,8 @@ function renderTabs() {
 
 function selectCat(c) { ACTIVE_CAT = c; renderTabs(); render(); }
 
-function renderRoster(grid) {
-  if (!SQUAD_STATE.available || !SQUAD_STATE.officers || SQUAD_STATE.officers.length === 0) {
-    grid.innerHTML = `<div class="roster-header"><span>TEAM ROSTER // ESQUADRÃO</span><span>OFFLINE</span></div>
-      <div class="cmd-card" style="grid-column:1/-1"><div class="cmd-name">Aguardando Missão</div><div class="cmd-desc">${SQUAD_STATE.message || "Entre em uma missão Single Player para carregar os oficiais."}</div></div>`;
-    return;
-  }
-  const activeCount = SQUAD_STATE.officers.filter(o => !o.dead).length;
-  const header = `<div class="roster-header"><span>TEAM ROSTER // ESQUADRÃO</span><span>${activeCount}/${SQUAD_STATE.officers.length} ATIVOS</span></div>`;
-  const cards = SQUAD_STATE.officers.map(off => {
-    const isBlue = off.team === "Blue";
-    const tCls = isBlue ? "blue" : "red";
-    const teamPt = isBlue ? "EQUIPE AZUL" : "EQUIPE VERMELHA";
-    const stCls = off.dead ? "down" : "ok";
-    const stTxt = off.dead ? "INCAPACITADO" : "OPERACIONAL";
-    const longTac = off.long_tactical || "NENHUM";
-    const offName = off.name ? `${off.callsign} • ${off.name}` : off.callsign;
-    const traitHtml = off.trait ? `<div class="off-slot"><div class="off-slot-lbl">Especialidade</div><div class="off-slot-val" style="color:#e2e4dc">${off.trait}</div></div>` : "";
-    const primHtml = off.primary_weapon ? `<div class="off-slot"><div class="off-slot-lbl">Arma Primária</div><div class="off-slot-val" style="color:#c9d1d9">${off.primary_weapon}</div></div>` : "";
-    const gearHtml = (off.items && off.items.length)
-      ? off.items.map(x => `<span class="gear-box">${x.label} <span class="gear-qty">x${x.qty}</span></span>`).join("")
-      : `<span class="cmd-desc">Sem equipamentos táticos</span>`;
-    return `<div class="officer-card ${tCls}">
-      <div class="off-top">
-        <div class="off-avatar">${SILHOUETTE_SVG}</div>
-        <div class="off-meta">
-          <div class="off-name">${offName}</div>
-          <div class="off-team ${tCls}">${teamPt}</div>
-          <span class="off-state ${stCls}">${stTxt}</span>
-        </div>
-      </div>
-      ${traitHtml}
-      ${primHtml}
-      <div class="off-slot">
-        <div class="off-slot-lbl">Equipamento Tático Longo</div>
-        <div class="off-slot-val">${longTac}</div>
-      </div>
-      <div class="off-gear">${gearHtml}</div>
-    </div>`;
-  }).join("");
-  const objs = SQUAD_STATE.objectives || [];
-  const objHtml = objs.length ? `<div class="obj-box"><div class="off-slot-lbl" style="margin-bottom:4px">Objetivos da Missão</div>${objs.map(o => `<div class="obj-item ${o.completed?'done':''}"><span>${o.completed?'[OK]':'[ ]'}</span><span>${o.name}</span></div>`).join("")}</div>` : "";
-  grid.innerHTML = header + cards + objHtml;
-}
-
 function render() {
   const grid = document.getElementById("grid");
-  if (ACTIVE_CAT === "Esquadrão (Tab)") {
-    grid.className = "roster-mode";
-    renderRoster(grid);
-    return;
-  }
   grid.className = "";
   const q = (document.getElementById("search").value || "").trim().toLowerCase();
   const list = ITEMS.filter(it => {
@@ -387,20 +335,6 @@ function applyStatus(s) {
   document.getElementById("status").textContent = (s.last_command || "Aguardando comando...") + lat;
   const fdot = document.getElementById("fdot");
   if (fdot) fdot.className = s.game_focused ? "focus-dot ok" : "focus-dot";
-  if (s.squad) {
-    SQUAD_STATE = s.squad;
-    const qb = document.getElementById("queueBanner");
-    const qlist = (s.squad.queued || []);
-    if (qb) {
-      if (qlist.length > 0) {
-        qb.style.display = "block";
-        qb.textContent = "FILA (" + qlist.map(q => `${q.team.toUpperCase()}: ${q.label}`).join(" | ") + ") — Fale 'Executa'";
-      } else {
-        qb.style.display = "none";
-      }
-    }
-    if (ACTIVE_CAT === "Esquadrão (Tab)") render();
-  }
 }
 
 async function poll() {

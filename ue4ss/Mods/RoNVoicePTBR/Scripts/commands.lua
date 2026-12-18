@@ -395,13 +395,41 @@ local function safe_call(obj, fn_name, ...)
     return true
 end
 
---- Calls fn_name trying each argument list in order (newest signature first).
+local function to_fvector_table(vec)
+    if vec == nil then
+        return nil
+    end
+    local ok, tbl = pcall(function()
+        return { X = vec.X, Y = vec.Y, Z = vec.Z }
+    end)
+    if ok and tbl ~= nil and tbl.X ~= nil then
+        return tbl
+    end
+    return vec
+end
+
+--- Calls fn_name trying each argument list in order (newest signature first),
+--- logging an error only if all variants fail.
 local function call_variants(obj, fn_name, variants)
+    if not is_valid(obj) then
+        log_warn(string.format("Cannot call %s: target object is invalid or missing.", fn_name))
+        return false
+    end
+    if safe_get(obj, fn_name) == nil then
+        log_warn(string.format("Function %s not found on target object.", fn_name))
+        return false
+    end
+    local last_err = nil
     for _, args in ipairs(variants) do
-        if safe_call(obj, fn_name, table.unpack(args, 1, args.n)) then
+        local ok, err = pcall(function()
+            return obj[fn_name](obj, table.unpack(args, 1, args.n))
+        end)
+        if ok then
             return true
         end
+        last_err = err
     end
+    log_err(string.format("Call to %s failed (%d variants): %s", fn_name, #variants, tostring(last_err)))
     return false
 end
 
@@ -643,12 +671,20 @@ function M.cover()
         return false
     end
     sync_active_team()
-    local ok, err = pcall(function()
-        return mgr:GiveCoverAreaCommand(M.active_team, ctx.location)
-    end)
-    if not ok then
-        log_err(string.format("Call to GiveCoverAreaCommand failed: %s", tostring(err)))
+    local loc = to_fvector_table(ctx.location)
+    local _, _, forward = pawn_vectors(pawn)
+    local ok_rot, rotation = pcall(function() return pawn:K2_GetActorRotation() end)
+    local variants = {
+        table.pack(M.active_team, loc),
+        table.pack(M.active_team, loc, false),
+    }
+    if forward ~= nil then
+        table.insert(variants, table.pack(M.active_team, loc, to_fvector_table(forward)))
     end
+    if ok_rot and rotation ~= nil then
+        table.insert(variants, table.pack(M.active_team, loc, rotation))
+    end
+    local ok = call_variants(mgr, "GiveCoverAreaCommand", variants)
     if ok then log_info(string.format("Cover Area -> %s", team_name())) end
     return ok
 end
@@ -673,7 +709,10 @@ function M.turn_around()
         return false
     end
     sync_active_team()
-    local ok = safe_call(mgr, "GiveCoverAreaCommand", M.active_team, behind)
+    local ok = call_variants(mgr, "GiveCoverAreaCommand", {
+        table.pack(M.active_team, behind),
+        table.pack(M.active_team, behind, false),
+    })
     if ok then log_info(string.format("Turn Around (cover rear) -> %s", team_name())) end
     return ok
 end
@@ -1106,7 +1145,12 @@ function M.drop_chemlight()
         return false
     end
     sync_active_team()
-    local ok = safe_call(mgr, "GiveDropChemlightAtLocation", M.active_team, ctx.grenade_location)
+    local loc = to_fvector_table(ctx.grenade_location)
+    local ok = call_variants(mgr, "GiveDropChemlightAtLocation", {
+        table.pack(M.active_team, loc),
+        table.pack(M.active_team, loc, false),
+        table.pack(loc, M.active_team),
+    })
     if ok then log_info(string.format("Drop Chemlight -> %s", team_name())) end
     return ok
 end
@@ -1394,209 +1438,6 @@ function M.clear_queued()
     end
     if ok then log_info(string.format("Clear queued -> %s", team_name())) end
     return ok
-end
-
----------------------------------------------------------------------------
--- Live Squad Loadout Export (%TEMP%/ron_swat_status.json)
----------------------------------------------------------------------------
-
-local last_squad_json = ""
-local squad_callsigns = { [0] = "Alpha", [1] = "Beta", [2] = "Charlie", [3] = "Delta" }
-
-local function json_escape(s)
-    s = tostring(s or "")
-    s = s:gsub("\\", "\\\\"):gsub('"', '\\"'):gsub("\n", " "):gsub("\r", " ")
-    return s
-end
-
-local function read_item_count(item)
-    for _, prop in ipairs({ "RemainingUses", "CurrentAmmo", "AmmoCount", "Quantity", "Count" }) do
-        local v = safe_get(item, prop)
-        if type(v) == "number" and v >= 0 then
-            return v
-        end
-    end
-    return 1
-end
-
-local function collect_officer_items(inv)
-    local items_out = {}
-    local seen = {}
-    if not is_valid(inv) then
-        return items_out
-    end
-    for _, arr_name in ipairs({ "SpawnedItems", "InventoryItems", "Items" }) do
-        local arr = safe_get(inv, arr_name)
-        if arr ~= nil then
-            pcall(function()
-                for _, item in ipairs(arr) do
-                    if is_valid(item) then
-                        local ok_fn, full = pcall(function() return item:GetFullName() end)
-                        if ok_fn and type(full) == "string" and not seen[full] then
-                            seen[full] = true
-                            local qty = read_item_count(item)
-                            table.insert(items_out, string.format(
-                                '{"name":"%s","qty":%d}',
-                                json_escape(full),
-                                qty
-                            ))
-                        end
-                    end
-                end
-            end)
-        end
-    end
-    return items_out
-end
-
-local function collect_queued_orders()
-    local out = {}
-    for _, t_id in ipairs({ M.Team.RED, M.Team.BLUE, M.Team.GOLD }) do
-        local order = M.queued_orders[t_id]
-        if order ~= nil then
-            table.insert(out, string.format(
-                '{"team":"%s","label":"%s"}',
-                json_escape(M.TeamNames[t_id] or tostring(t_id)),
-                json_escape(order.label or "Ordem")
-            ))
-        end
-    end
-    return out
-end
-
-local function collect_mission_objectives()
-    local out = {}
-    local gs = find_first_valid({ "ReadyOrNotGameState", "GameStateBase" })
-    if not is_valid(gs) then
-        return out
-    end
-    for _, prop in ipairs({ "MissionObjectives", "Objectives" }) do
-        local arr = safe_get(gs, prop)
-        if arr ~= nil then
-            pcall(function()
-                for _, obj in ipairs(arr) do
-                    if is_valid(obj) then
-                        local name = safe_get(obj, "ObjectiveName") or safe_get(obj, "Description")
-                        if name == nil and safe_get(obj, "GetObjectiveName") ~= nil then
-                            local ok_n, n_val = pcall(function() return obj:GetObjectiveName() end)
-                            if ok_n then name = n_val end
-                        end
-                        if name ~= nil then
-                            local done = (safe_get(obj, "bCompleted") == true) or (safe_get(obj, "bIsCompleted") == true)
-                            if not done and safe_get(obj, "IsObjectiveCompleted") ~= nil then
-                                local ok_c, c_val = pcall(function() return obj:IsObjectiveCompleted() end)
-                                if ok_c then done = (c_val == true) end
-                            end
-                            table.insert(out, string.format(
-                                '{"name":"%s","completed":%s}',
-                                json_escape(tostring(name)),
-                                done and "true" or "false"
-                            ))
-                        end
-                    end
-                end
-            end)
-            if #out > 0 then
-                break
-            end
-        end
-    end
-    return out
-end
-
-local function read_officer_meta(swat)
-    local name_str = ""
-    local trait_str = ""
-    local primary_str = ""
-    pcall(function()
-        local ch_name = safe_get(swat, "CharacterName") or safe_get(swat, "OfficerName")
-        if ch_name ~= nil then
-            name_str = tostring(ch_name)
-        end
-        local roster = safe_get(swat, "RosterCharacter")
-        if roster ~= nil then
-            local tr = safe_get(roster, "Trait") or safe_get(roster, "TraitName")
-            if tr ~= nil then trait_str = tostring(tr) end
-        end
-        if trait_str == "" then
-            local tr2 = safe_get(swat, "Trait") or safe_get(swat, "SWATTrait")
-            if tr2 ~= nil then trait_str = tostring(tr2) end
-        end
-        local eq = safe_get(swat, "EquippedItem") or safe_get(swat, "PrimaryWeapon")
-        if is_valid(eq) then
-            local ok_fn, full = pcall(function() return eq:GetFullName() end)
-            if ok_fn and type(full) == "string" then
-                primary_str = full
-            end
-        end
-    end)
-    return name_str, trait_str, primary_str
-end
-
-function M.export_squad_loadout()
-    local mgr = M.get_swat_manager()
-    if not is_valid(mgr) then
-        return false
-    end
-    if safe_get(mgr, "GetSwatTeam") == nil then
-        return false
-    end
-    local ok_team, team_arr = pcall(function() return mgr:GetSwatTeam() end)
-    if not ok_team or team_arr == nil then
-        return false
-    end
-
-    local officer_jsons = {}
-    pcall(function()
-        for idx, swat in ipairs(team_arr) do
-            if is_valid(swat) then
-                local pos = safe_get(swat, "SquadPosition")
-                local callsign = squad_callsigns[pos] or string.format("Bot %d", idx)
-                local t_id = safe_get(swat, "TeamType")
-                if t_id == nil then
-                    if pos == 0 or pos == 1 then t_id = 2 else t_id = 1 end
-                end
-                local t_name = M.TeamNames[t_id] or (t_id == 2 and "Blue" or "Red")
-                local dead = safe_get(swat, "IsDead") == true
-                local inv = safe_get(swat, "InventoryComponent")
-                local items = collect_officer_items(inv)
-                local off_name, trait_str, primary_str = read_officer_meta(swat)
-                table.insert(officer_jsons, string.format(
-                    '{"callsign":"%s","name":"%s","trait":"%s","primary":"%s","team":"%s","dead":%s,"items":[%s]}',
-                    json_escape(callsign),
-                    json_escape(off_name),
-                    json_escape(trait_str),
-                    json_escape(primary_str),
-                    json_escape(t_name),
-                    dead and "true" or "false",
-                    table.concat(items, ",")
-                ))
-            end
-        end
-    end)
-
-    local queued_jsons = collect_queued_orders()
-    local obj_jsons = collect_mission_objectives()
-    local payload = string.format(
-        '{"active_team":"%s","officers":[%s],"queued":[%s],"objectives":[%s]}',
-        json_escape(team_name()),
-        table.concat(officer_jsons, ","),
-        table.concat(queued_jsons, ","),
-        table.concat(obj_jsons, ",")
-    )
-    if payload == last_squad_json then
-        return true
-    end
-    last_squad_json = payload
-
-    local tmp_dir = os.getenv("TEMP") or os.getenv("TMP") or "."
-    local out_path = tmp_dir .. "\\ron_swat_status.json"
-    local f = io.open(out_path, "w")
-    if f ~= nil then
-        f:write(payload)
-        f:close()
-    end
-    return true
 end
 
 ---------------------------------------------------------------------------

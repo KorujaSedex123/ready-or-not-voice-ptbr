@@ -30,13 +30,23 @@ def send_direct_command(
     queued: bool = False,
     cmd_path: Optional[Path | str] = None,
 ) -> Path:
-    """Write '<team|none>|<1|0>|<action>' atomically for UE4SS LoopAsync to consume."""
+    """Write '<team|none>|<1|0>|<action>' atomically, preserving any unconsumed lines."""
     target = Path(cmd_path) if cmd_path else default_command_path()
     tmp_path = target.with_suffix(".tmp")
     team_tok = team if team in ("gold", "blue", "red") else "none"
     q_tok = "1" if queued else "0"
     line = f"{team_tok}|{q_tok}|{action}\n"
     target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path.write_text(line, encoding="utf-8")
+
+    existing_lines: list[str] = []
+    if target.exists():
+        try:
+            raw = target.read_text(encoding="utf-8")
+            existing_lines = [ln for ln in raw.splitlines() if ln.strip()]
+        except OSError:
+            existing_lines = []
+
+    payload = "\n".join(existing_lines) + ("\n" if existing_lines else "") + line
+    tmp_path.write_text(payload, encoding="utf-8")
     os.replace(tmp_path, target)
     return target

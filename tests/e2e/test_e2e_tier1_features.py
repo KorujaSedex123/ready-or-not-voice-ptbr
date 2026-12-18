@@ -1797,10 +1797,14 @@ def test_e2e_t1_f7_04_on_yell_execute_and_move_cover_fixes() -> None:
     assert "GiveMoveCommand" in move_body
 
     cover_body = extract_lua_function_body(raw, "cover", is_local=False)
-    assert "GiveCoverAreaCommand" in cover_body
-    assert "safe_call" in cover_body or re.search(r"\bpcall\s*\(", cover_body) is not None, (
-        "M.cover must invoke GiveCoverAreaCommand via safe_call or pcall"
+    assert "GiveCoverAreaCommand" in cover_body or (
+        "call_variants" in cover_body and "GiveCoverAreaCommand" in no_comments
     )
+    assert (
+        "safe_call" in cover_body
+        or "call_variants" in cover_body
+        or re.search(r"\bpcall\s*\(", cover_body) is not None
+    ), "M.cover must invoke GiveCoverAreaCommand via safe_call, call_variants, or pcall"
 
 
 def test_e2e_t1_f7_05_is_door_actor_false_positive_guard() -> None:

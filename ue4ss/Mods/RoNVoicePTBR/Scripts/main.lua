@@ -103,10 +103,15 @@ RegisterKeyBind(Key.F22, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_
 -- when ron_voice_cmd.txt actually exists and is consumed.
 if type(LoopAsync) == "function" then
     local boot_ticks = 0
+    local armed_logged = false
     LoopAsync(50, function()
         if boot_ticks < 60 then
             boot_ticks = boot_ticks + 1
             return false
+        end
+        if not armed_logged then
+            armed_logged = true
+            print("[RoNVoicePTBR] Direct IPC poller armed.\n")
         end
         local ok_read, content = pcall(commands.consume_direct_commands)
         if ok_read and content ~= nil then

@@ -1325,7 +1325,7 @@ def test_e2e_t2_f8_05_non_empty_handler_implementations() -> None:
         body = extract_lua_function_body(cmds_raw, fn, is_local=False)
         assert any(
             kw in body
-            for kw in ("safe_call", "pcall", "breach_and_clear", "deploy_grenade", "stack_up", "fall_in")
+            for kw in ("safe_call", "call_variants", "pcall", "breach_and_clear", "deploy_grenade", "stack_up", "fall_in")
         ), f"Handler M.{fn} appears to be an empty stub: {body}"
 
 

@@ -201,10 +201,15 @@ def handle_transcript(
         and str(config.get("ipc_mode", "keybind")).lower() == "direct"
     )
     if use_direct:
+        queued_flag = is_queued_command(parsed)
         send_direct_command(
             team=parsed.team,
             action=parsed.action,
-            queued=is_queued_command(parsed),
+            queued=queued_flag,
+        )
+        print(
+            f"      [IPC] Direto -> {parsed.team or 'atual'}|{int(queued_flag)}|{parsed.action}",
+            flush=True,
         )
     else:
         hold_ms = int(config.get("key_hold_ms", 50))
@@ -364,7 +369,6 @@ def main(argv: list[str] | None = None) -> int:
             record_audio_window,
         )
         from .menu_ui import TacticalMenuWindow
-        from .swat_state import load_squad_state
         from .web_panel import MobileWebPanelServer
 
         stop_event = threading.Event()
@@ -403,8 +407,10 @@ def main(argv: list[str] | None = None) -> int:
             if str(mode).lower() == "ue4ss" and str(config.get("ipc_mode", "keybind")).lower() == "direct":
                 if entry_id in ("gold", "blue", "red"):
                     send_direct_command(team=entry_id, action="select_team", queued=False)
+                    print(f"      [IPC] Celular -> {entry_id}|0|select_team", flush=True)
                 else:
                     send_direct_command(team=None, action=entry_id, queued=False)
+                    print(f"      [IPC] Celular -> atual|0|{entry_id}", flush=True)
             else:
                 hold_ms = int(config.get("key_hold_ms", 50))
                 delay_ms = int(config.get("team_command_delay_ms", 60))
@@ -429,7 +435,6 @@ def main(argv: list[str] | None = None) -> int:
                         "latency_ms": app_state.get("latency_ms"),
                         "engine": engine_label,
                         "game_focused": is_target_focused(config.get("target_process", "ReadyOrNot")),
-                        "squad": load_squad_state(),
                     },
                     on_toggle_mute=_web_toggle_mute,
                     on_trigger_command=_trigger_by_id,
@@ -492,7 +497,6 @@ def main(argv: list[str] | None = None) -> int:
             )
 
         last_level_emit = [0.0]
-        last_squad_emit = [0.0]
         mute_watcher = MuteKeyWatcher(mute_key)
 
         def _on_level(rms: float, is_speech: bool) -> None:
@@ -509,9 +513,6 @@ def main(argv: list[str] | None = None) -> int:
                 menu_win.post_status(
                     game_focused=is_target_focused(config.get("target_process", "ReadyOrNot"))
                 )
-            if now - last_squad_emit[0] >= 1.5:
-                last_squad_emit[0] = now
-                menu_win.post_squad(load_squad_state())
 
         def _run_loop() -> None:
             try:
