@@ -97,14 +97,26 @@ RegisterKeyBind(Key.F20, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_
 RegisterKeyBind(Key.F21, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_safe(commands.breach_open_stinger) end) -- Alt+Shift+F21
 RegisterKeyBind(Key.F22, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_safe(commands.breach_open_gas) end) -- Alt+Shift+F22
 
+local game_ready = false
+if type(NotifyOnNewObject) == "function" then
+    NotifyOnNewObject("/Script/Engine.PlayerController", function()
+        game_ready = true
+    end)
+end
+
 if type(LoopAsync) == "function" then
     local squad_tick = 0
-    LoopAsync(25, function()
-        run_safe(commands.poll_direct_commands)
-        squad_tick = squad_tick + 1
-        if squad_tick >= 80 then
-            squad_tick = 0
-            run_safe(commands.export_squad_loadout)
+    LoopAsync(35, function()
+        local ok_read, content = pcall(commands.consume_direct_commands)
+        if game_ready and ok_read and content ~= nil then
+            run_safe(function() commands.execute_direct_commands(content) end)
+        end
+        if game_ready then
+            squad_tick = squad_tick + 1
+            if squad_tick >= 85 then
+                squad_tick = 0
+                run_safe(commands.export_squad_loadout)
+            end
         end
         return false
     end)

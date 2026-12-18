@@ -1613,17 +1613,24 @@ local direct_team_map = {
     red  = M.Team.RED,
 }
 
-function M.poll_direct_commands()
+--- Pure Lua file read/delete (safe to call on LoopAsync thread with zero UE calls).
+function M.consume_direct_commands()
     local tmp_dir = os.getenv("TEMP") or os.getenv("TMP") or "."
     local cmd_path = tmp_dir .. "\\ron_voice_cmd.txt"
     local f = io.open(cmd_path, "r")
     if f == nil then
-        return false
+        return nil
     end
     local content = f:read("*a")
     f:close()
     pcall(os.remove, cmd_path)
+    if type(content) ~= "string" or content == "" then
+        return nil
+    end
+    return content
+end
 
+function M.execute_direct_commands(content)
     if type(content) ~= "string" or content == "" then
         return false
     end
@@ -1652,6 +1659,14 @@ function M.poll_direct_commands()
         end
     end
     return ran
+end
+
+function M.poll_direct_commands()
+    local content = M.consume_direct_commands()
+    if content == nil then
+        return false
+    end
+    return M.execute_direct_commands(content)
 end
 
 return M
