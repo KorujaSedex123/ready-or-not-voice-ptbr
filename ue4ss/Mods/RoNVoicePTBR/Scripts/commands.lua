@@ -197,12 +197,8 @@ local function check_world_cache(obj)
 end
 
 local function notify_hud(msg)
-    local pc = M.get_player_controller()
-    if is_valid(pc) then
-        pcall(function()
-            pc:ClientMessage("[RoNVoicePTBR] " .. tostring(msg))
-        end)
-    end
+    -- No-op: PC Menu + LSPD Tablet handle visual confirmation without ClientMessage RPCs on UE5 GameThread
+    return
 end
 
 function M.get_swat_command_widget(pawn)

@@ -320,10 +320,20 @@ def main(argv: list[str] | None = None) -> int:
         else "Desativado"
     )
 
+    backend = getattr(recognizer, "_backend", None)
+    backend_dev = getattr(backend, "device", None)
+    backend_compute = getattr(backend, "compute_type", None)
+    if backend_dev and backend_compute:
+        engine_label = f"{recognizer.engine_name} ({str(backend_dev).upper()} {backend_compute})"
+    elif backend_dev:
+        engine_label = f"{recognizer.engine_name} ({str(backend_dev).upper()})"
+    else:
+        engine_label = recognizer.engine_name
+
     print("==================================================", flush=True)
     print("  Ready or Not - Comandos de Voz PT-BR (Offline)  ", flush=True)
     print("==================================================", flush=True)
-    print(f"  Motor:      {recognizer.engine_name}", flush=True)
+    print(f"  Motor:      {engine_label}", flush=True)
     print(f"  Modo:       {mode}", flush=True)
     print(f"  Captura:    {ptt_desc}", flush=True)
     if mute_key:
@@ -358,13 +368,6 @@ def main(argv: list[str] | None = None) -> int:
         from .web_panel import MobileWebPanelServer
 
         stop_event = threading.Event()
-        backend_dev = getattr(getattr(recognizer, "_backend", None), "device", None)
-        engine_label = (
-            f"{recognizer.engine_name} ({str(backend_dev).upper()})"
-            if backend_dev
-            else recognizer.engine_name
-        )
-
         menu_win_ref: dict[str, Any] = {"win": None}
 
         def _on_toggle_mute(new_muted: bool) -> None:
