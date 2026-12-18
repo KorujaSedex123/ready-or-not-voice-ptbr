@@ -194,9 +194,9 @@ class FasterWhisperBackend:
     is_streaming = False
 
     _DEFAULT_HOTWORDS = (
-        "todos azul vermelho ao meu comando executa cancelar invade arromba chuta "
+        "todos azul vermelho ouro ao meu comando executa cancelar invade arromba chuta "
         "flash bang flashbang c2 c4 stinger gas ariete escopeta doze espelho "
-        "optiwand calco algema policia taser spray pimenta pepperball beanbag "
+        "optiwand wedge calco algema policia taser spray pimenta pepperball beanbag "
         "coronhada fatiar escudo saida lidero"
     )
 
@@ -322,22 +322,45 @@ class FasterWhisperBackend:
             "vad_filter": False,
             "initial_prompt": self.initial_prompt,
         }
+        optional_fast = {
+            "best_of": 1,
+            "word_timestamps": False,
+            "suppress_blank": True,
+            "max_new_tokens": 32,
+        }
         if self.hotwords:
             kwargs["hotwords"] = self.hotwords
-        if self._supports_max_new_tokens():
-            kwargs["max_new_tokens"] = 32
+        supported = self._supported_transcribe_params()
+        for key, val in optional_fast.items():
+            if supported is None or key in supported:
+                kwargs[key] = val
         segments, _ = self._model.transcribe(audio_f32, **kwargs)
         parts = [seg.text.strip() for seg in segments if getattr(seg, "text", "").strip()]
         return " ".join(parts).strip()
 
-    def _supports_max_new_tokens(self) -> bool:
+    def _supported_transcribe_params(self) -> Optional[set[str]]:
         try:
             params = inspect.signature(self._model.transcribe).parameters
         except (ValueError, TypeError):
-            return False
-        return "max_new_tokens" in params or any(
-            p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()
-        )
+            return set()
+        if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+            return None
+        return set(params.keys())
+
+    @staticmethod
+    def _trim_silence(audio_f32: np.ndarray, sample_rate: int = 16000) -> np.ndarray:
+        """Trim leading/trailing silence while keeping a ~48ms safety pad."""
+        if audio_f32.size == 0:
+            return audio_f32
+        peak = float(np.max(np.abs(audio_f32)))
+        thresh = max(0.012, peak * 0.06)
+        active = np.flatnonzero(np.abs(audio_f32) >= thresh)
+        if active.size == 0:
+            return audio_f32
+        pad = int(sample_rate * 0.048)
+        start = max(0, int(active[0]) - pad)
+        end = min(audio_f32.size, int(active[-1]) + 1 + pad)
+        return audio_f32[start:end]
 
     @staticmethod
     def _normalize_gain(audio_f32: np.ndarray) -> np.ndarray:
@@ -357,6 +380,7 @@ class FasterWhisperBackend:
             audio_f32 = audio.astype(np.float32) / 32768.0
         else:
             audio_f32 = audio.astype(np.float32, copy=False)
+        audio_f32 = self._trim_silence(audio_f32, sample_rate=sample_rate)
         audio_f32 = self._normalize_gain(audio_f32)
 
         try:

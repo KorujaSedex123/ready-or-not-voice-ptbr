@@ -97,4 +97,25 @@ RegisterKeyBind(Key.F20, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_
 RegisterKeyBind(Key.F21, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_safe(commands.breach_open_stinger) end) -- Alt+Shift+F21
 RegisterKeyBind(Key.F22, { ModifierKey.ALT, ModifierKey.SHIFT }, function() run_safe(commands.breach_open_gas) end) -- Alt+Shift+F22
 
-print("[RoNVoicePTBR] Loaded 70 voice-command keybinds (F13-F24 + Shift/Ctrl/Alt/Ctrl+Shift/Alt+Shift).\n")
+-- Crash-safe direct IPC poller (%TEMP%\ron_voice_cmd.txt):
+-- Never uses NotifyOnNewObject or ExecuteInGameThread during UE4SS early boot.
+-- Waits ~3s (60 ticks * 50ms) before polling, and only calls ExecuteInGameThread
+-- when ron_voice_cmd.txt actually exists and is consumed.
+if type(LoopAsync) == "function" then
+    local boot_ticks = 0
+    LoopAsync(50, function()
+        if boot_ticks < 60 then
+            boot_ticks = boot_ticks + 1
+            return false
+        end
+        local ok_read, content = pcall(commands.consume_direct_commands)
+        if ok_read and content ~= nil then
+            run_safe(function()
+                commands.execute_direct_commands(content)
+            end)
+        end
+        return false
+    end)
+end
+
+print("[RoNVoicePTBR] Loaded 70 voice-command keybinds (F13-F24 + Shift/Ctrl/Alt/Ctrl+Shift/Alt+Shift) + crash-safe direct IPC.\n")

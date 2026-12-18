@@ -1635,10 +1635,11 @@ function M.execute_direct_commands(content)
     for line in string.gmatch(content, "[^\r\n]+") do
         local team_str, q_str, action = string.match(line, "^([^|]+)|([^|]+)|(.+)$")
         if action ~= nil then
+            action = string.match(action, "^%s*(.-)%s*$")
             if direct_team_map[team_str] ~= nil then
                 M.select_team(direct_team_map[team_str])
             end
-            if q_str == "1" then
+            if q_str == "1" and action ~= "hold" then
                 M.hold()
             end
             if action ~= "select_team" and type(M[action]) == "function" then
